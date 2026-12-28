@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>COB TYPE — Typing Arcade</title>
+<meta name="theme-color" content="#0a1021">
+<style>
+:root{color-scheme:dark;--bg:#0a1021;--panel:#121a2e;--line:#25314b;--ink:#f4f7ff;--muted:#9cacc8;--accent:#67e8c1;--gold:#ffce6a;--pink:#ff779a;--deep:#080d19}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 78% -20%,#254165 0,transparent 46%),radial-gradient(ellipse at 0 30%,#12332f 0,transparent 35%),var(--bg);min-height:100svh}button,input,select{font:inherit}button{color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.45}main{max-width:1100px;margin:auto;padding:28px 24px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px;gap:16px}.logo{display:flex;gap:12px;align-items:center;font-weight:900;letter-spacing:-.07em;font-size:27px}.logo-mark{height:42px;width:42px;display:grid;place-items:center;background:var(--accent);border-radius:12px;color:#07241d;box-shadow:0 0 25px #67e8c12c;font-size:22px;letter-spacing:-.08em}.logo span{color:var(--accent)}.wallet{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #625031;background:#221e21;border-radius:16px;color:var(--gold)}.coin{display:grid;place-items:center;border-radius:50%;width:29px;height:29px;background:#ffcb69;color:#5c3d00;font-size:17px;font-weight:900;border:2px solid #f7aa45;box-shadow:inset 0 0 0 2px #ffe7aa}.wallet small{display:block;font-size:10px;letter-spacing:.14em;font-weight:800}.wallet strong{font-size:19px;line-height:1.1;font-variant-numeric:tabular-nums}
+.intro{margin-bottom:25px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.19em;color:var(--accent);font-weight:800}.intro h1{font-size:clamp(32px,6vw,58px);letter-spacing:-.065em;line-height:1.02;margin:7px 0 9px}.intro p{color:var(--muted);margin:0;font-size:15px}.content{display:grid;grid-template-columns:245px minmax(0,1fr);gap:20px}.panel{border:1px solid var(--line);background:linear-gradient(145deg,#151e33,#10182b);border-radius:21px;box-shadow:0 16px 45px #02061044}.side{padding:19px;align-self:start}.section-title{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}.difficulty{display:flex;flex-direction:column;gap:8px}.level{display:flex;gap:11px;align-items:center;text-align:left;width:100%;border:1px solid transparent;background:#0e1629;padding:11px;border-radius:12px;transition:background .15s,border .15s}.level:hover:not(:disabled){background:#202c42}.level.active{background:color-mix(in srgb,var(--level) 12%,#10182a);border-color:var(--level)}.level-mark{display:flex;align-items:flex-end;gap:2px;flex:0 0 22px;height:20px}.level-mark i{width:3px;border-radius:2px;background:#39435b}.level-mark i.on{background:var(--level)}.level-name{font-weight:750;font-size:14px}.level-detail{color:var(--muted);font-size:11px;margin-top:2px}.level-best{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}.level.active .level-name{color:var(--level)}
+.settings{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}.voice-toggle{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;font-size:14px;font-weight:700}.switch{width:43px;height:25px;border:0;border-radius:999px;background:#45526a;padding:3px;display:flex;align-items:center}.switch:before{content:"";width:19px;height:19px;border-radius:50%;background:#e0e4ed;transition:transform .2s}.switch.on{background:#237f72}.switch.on:before{transform:translateX(18px);background:white}.select{width:100%;border:1px solid var(--line);background:#0d1526;color:var(--ink);border-radius:10px;padding:9px;font-size:12px}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin:9px 0 0}.game{overflow:hidden;min-width:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:22px 24px 17px;gap:12px}.stat{min-width:0}.stat+.stat{border-left:1px solid var(--line);padding-left:15px}.stat label{display:block;color:var(--muted);font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}.stat strong{font-size:clamp(20px,4vw,31px);line-height:1.35;font-weight:850;letter-spacing:-.055em;font-variant-numeric:tabular-nums}.stat:first-child strong{color:var(--accent)}.stat:last-child strong{color:var(--gold)}.time-track{height:4px;background:#27344a}.time-fill{height:100%;background:linear-gradient(90deg,#3cbcad,var(--accent));width:100%;transition:width .18s linear}.time-fill.low{background:var(--pink)}.arena{padding:30px 24px 24px;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0,#21344c88 0,transparent 62%)}.arena:before{content:"";position:absolute;pointer-events:none;inset:0;background-image:linear-gradient(#718ba609 1px,transparent 1px),linear-gradient(90deg,#718ba609 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(#000,transparent)}.arena>*{position:relative}.status{color:var(--muted);font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;display:flex;align-items:center;gap:8px;min-height:18px}.live-dot{background:var(--accent);width:7px;height:7px;border-radius:50%;box-shadow:0 0 12px var(--accent)}.word{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:800;line-height:1.3;font-size:clamp(29px,6vw,50px);letter-spacing:-.055em;margin:18px 0 8px;min-height:66px;width:100%;max-width:100%;word-break:break-all;text-align:center}.word.long{font-size:clamp(19px,4.3vw,34px)}.letter{color:#b0bdd5;white-space:pre}.letter.good{color:var(--accent);text-shadow:0 0 18px #67e8c140}.letter.bad{color:var(--pink);text-decoration:underline}.letter.current{border-bottom:3px solid var(--accent)}.reward{font-weight:750;font-size:13px;color:var(--gold);display:flex;align-items:center;gap:6px;margin-bottom:20px}.reward .mini-coin{border-radius:50%;background:#ffce6a;color:#765015;display:grid;place-items:center;width:17px;height:17px;font-size:11px;font-weight:900}.type-row{width:100%;max-width:460px;display:flex;gap:9px}.typing{min-width:0;flex:1;background:#0a1223;border:1px solid #354761;border-radius:13px;padding:14px 13px;color:var(--ink);font-size:18px;caret-color:var(--accent);text-align:center;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.typing:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px #67e8c115}.typing::placeholder{color:#6c7e9a;font-family:system-ui,sans-serif;font-size:14px}.typing:disabled{opacity:.6}.hear{width:53px;flex-shrink:0;border:1px solid #354761;border-radius:13px;background:#18243a;color:#a6eada;display:grid;place-items:center}.hear:hover:not(:disabled){background:#26374f}.hear svg{width:24px;height:24px}.actions{width:100%;max-width:460px;display:flex;justify-content:center;gap:9px;margin-top:15px}.primary,.secondary{border:0;border-radius:12px;padding:13px 20px;font-weight:850;font-size:14px}.primary{background:var(--accent);color:#10271f;box-shadow:0 6px 22px #67e8c120;min-width:145px}.primary:hover{background:#95f6d9}.secondary{background:#25324a;color:var(--ink)}.secondary:hover:not(:disabled){background:#374965}.completion{display:none;text-align:center}.completion h2{margin:10px 0 3px;font-size:35px;letter-spacing:-.05em}.completion p{color:var(--muted);margin:0 0 15px;font-size:14px}.completion .big-reward{font-size:32px;font-weight:900;color:var(--gold);margin:4px 0}.game.finished .word,.game.finished .reward,.game.finished .type-row{display:none}.game.finished .completion{display:block}.next-area{border-top:1px solid var(--line);padding:18px 24px;display:flex;justify-content:space-between;gap:14px;align-items:center}.next-wrap{min-width:0}.next-label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:800;margin-bottom:8px}.next-words{display:flex;gap:7px;flex-wrap:wrap}.next-word{font-family:ui-monospace,monospace;font-size:12px;background:#1d2940;color:#b3c2d8;border-radius:7px;padding:6px 9px;overflow-wrap:anywhere}.streak{color:var(--muted);font-size:11px;white-space:nowrap;text-align:right;font-weight:700;letter-spacing:.06em}.streak strong{color:var(--ink);font-size:21px;display:block;letter-spacing:-.04em}.foot{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-top:18px;color:var(--muted);font-size:12px}.foot b{color:var(--ink)}.coin-pop{animation:pop .4s ease}.wallet.coin-pop{animation:walletPop .4s ease}@keyframes pop{50%{transform:scale(1.16);color:#fff2c5}}@keyframes walletPop{50%{border-color:var(--gold);transform:scale(1.04)}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:720px){main{padding:19px 14px 24px}.top{margin-bottom:25px}.logo{font-size:22px}.logo-mark{width:37px;height:37px;font-size:19px}.wallet{padding:8px 10px}.wallet small{font-size:9px}.wallet strong{font-size:17px}.intro{margin-bottom:18px}.intro p{font-size:13px}.content{grid-template-columns:1fr;gap:13px}.side{padding:13px}.section-title{margin-bottom:9px}.difficulty{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.level{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:9px 2px}.level-mark{flex-basis:auto;height:16px}.level-name{font-size:11px}.level-detail{font-size:9px}.level-best{display:block;font-size:9px;margin:0;text-align:center}.level-best br{display:none}.level-best br:after{content:" "}.settings{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px}.voice-toggle{margin:0;gap:10px;font-size:12px}.settings .section-title{display:none}.settings .select{flex:1;min-width:110px;width:auto;max-width:200px}.hint{margin:0;width:100%;font-size:10px}.stats{padding:15px 13px 12px;gap:7px}.stat+.stat{padding-left:8px}.stat label{font-size:9px}.stat strong{font-size:24px}.arena{padding:19px 13px;min-height:280px}.word{min-height:50px;margin:14px 0 5px;font-size:clamp(26px,8vw,44px)}.word.long{font-size:clamp(18px,5vw,30px)}.reward{margin-bottom:15px}.typing{font-size:16px;padding:12px 7px}.hear{width:45px}.next-area{padding:14px}.next-word{font-size:10px;padding:5px 7px}.foot{font-size:10px;align-items:flex-start}.foot span:last-child{text-align:right}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+
+.rank-strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:15px;align-items:center;padding:16px 19px;margin-bottom:20px;--rank:#79e3cc;position:relative;overflow:hidden;background:linear-gradient(110deg,#17243a,#11192b 70%)}.rank-emblem{width:59px;height:59px;display:grid;place-items:center;border:1px solid var(--rank);color:var(--rank);font-size:22px;font-weight:900;font-family:ui-monospace,monospace;background:color-mix(in srgb,var(--rank) 13%,#111a2c);box-shadow:0 0 22px color-mix(in srgb,var(--rank) 15%,transparent);border-radius:16px;flex-shrink:0}.rank-emblem span{font-size:10px;font-weight:900;letter-spacing:.08em;line-height:1;margin-top:-9px}.rank-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}.rank-name{font-size:23px;font-weight:900;letter-spacing:-.045em;color:var(--rank);line-height:1.05}.rank-xp{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}.rank-track{height:7px;background:#080e1c;border:1px solid #283650;border-radius:999px;overflow:hidden}.rank-progress{background:linear-gradient(90deg,color-mix(in srgb,var(--rank) 55%,#263d57),var(--rank));height:100%;width:0%;border-radius:999px;transition:width .22s ease}.rank-message{font-size:11px;color:var(--muted);margin:6px 0 0}.rank-button,.owner-button{background:#202d43;border:1px solid #34435e;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:750;white-space:nowrap}.rank-button:hover,.owner-button:hover{background:#2e4056}.rank-strip.rank-up{animation:rankGlow .9s ease-out}@keyframes rankGlow{0%,100%{box-shadow:none}35%{box-shadow:0 0 36px color-mix(in srgb,var(--rank) 55%,transparent)}}.rank-alert{position:fixed;z-index:100;left:50%;top:16px;transform:translateX(-50%);padding:13px 22px;background:#122c29;color:#aefbe8;border:1px solid #5ee4c2;border-radius:14px;font-weight:800;font-size:15px;text-align:center;max-width:calc(100% - 28px);width:max-content;box-shadow:0 8px 35px #0009}.rank-alert[hidden]{display:none}.foot-actions{display:flex;gap:8px;align-items:center}.modal{color:var(--ink);background:#151e31;border:1px solid #374865;border-radius:20px;width:min(94vw,520px);max-height:85svh;padding:0;overflow:hidden;box-shadow:0 24px 80px #000b}.modal::backdrop{background:#060b17bd;backdrop-filter:blur(5px)}.modal-header{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:19px;border-bottom:1px solid var(--line)}.modal-header h2{font-size:23px;letter-spacing:-.05em;margin:0}.modal-header p{color:var(--muted);font-size:12px;margin:3px 0 0}.close-modal{color:var(--muted);background:#25334a;border:0;border-radius:10px;width:34px;height:34px;font-size:22px;flex-shrink:0}.modal-body{padding:16px 19px;overflow-y:auto;max-height:calc(85svh - 90px)}.rank-list{display:flex;flex-direction:column;gap:6px}.rank-row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:10px;border:1px solid #29354d;background:#101828;border-radius:11px;padding:8px 10px}.rank-row.current-rank{border-color:var(--r);background:color-mix(in srgb,var(--r) 10%,#101828)}.rank-row.locked{opacity:.62}.rank-number{color:var(--r);font-family:ui-monospace,monospace;font-weight:900;font-size:16px}.rank-row-name{font-size:14px;font-weight:800}.rank-row-label{font-size:10px;color:var(--muted);margin-top:2px}.rank-threshold{font-size:12px;font-weight:800;color:var(--r);text-align:right;white-space:nowrap}.admin-field{display:block;width:100%;margin:8px 0 13px;padding:12px;border:1px solid #42516c;border-radius:10px;background:#0d1525;color:var(--ink);font-size:16px}.admin-form label{font-size:13px;color:var(--muted);font-weight:700}.admin-form .primary{width:100%}.admin-detail{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 15px}.admin-message{font-size:12px;color:var(--gold);min-height:16px}.admin-actions{display:flex;flex-direction:column;gap:8px}.admin-actions .secondary{width:100%}.admin-tag{display:inline-block;background:#2d2440;border:1px solid #8767bb;color:#e3c7ff;font-size:10px;font-weight:900;border-radius:6px;padding:2px 6px;margin-left:4px;letter-spacing:.05em}.admin-tag[hidden],.admin-form[hidden]{display:none}
+@media(max-width:720px){.rank-strip{gap:10px;padding:12px 11px;margin-bottom:13px}.rank-emblem{width:46px;height:46px;font-size:18px;border-radius:13px}.rank-emblem span{font-size:8px;margin-top:-6px}.rank-title{gap:4px;margin-bottom:4px;display:block}.rank-name{font-size:17px;display:block}.rank-xp{font-size:10px}.rank-message{font-size:10px;line-height:1.3}.rank-button{padding:8px;font-size:10px}.foot-actions>span{display:none}.owner-button{font-size:11px;padding:7px 10px}.modal-body{padding:12px}.rank-threshold{font-size:11px}.rank-row{grid-template-columns:30px minmax(0,1fr) auto;gap:8px}}
+
+
+.voice-preview{width:100%;margin-top:8px;background:#1d2d42;border:1px solid #364862;color:#a8e9d9;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:750;text-align:center}.voice-preview:hover:not(:disabled){background:#2a4057}.voice-preview:active:not(:disabled){transform:translateY(1px)}
+@media(max-width:720px){.settings .select{max-width:none;min-width:140px}.voice-preview{width:auto;flex-shrink:0;margin:0;font-size:11px;padding:8px}.hint{line-height:1.35}}
+
+
+/* 12-second animated startup screen */
+#startupLoader{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:28px 22px;background:radial-gradient(ellipse at 50% 38%,#203c49 0%,#111e31 32%,#080d1a 74%);overflow:hidden;color:#f4f7ff;isolation:isolate;transition:opacity .15s ease}
+#startupLoader[hidden]{display:none}
+#startupLoader::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#6be3c00a 1px,transparent 1px),linear-gradient(90deg,#6be3c00a 1px,transparent 1px);background-size:37px 37px;mask-image:radial-gradient(ellipse at center,#000,transparent 78%)}
+.loader-content{max-width:350px;width:100%;text-align:center;position:relative}
+.loader-name{font-size:clamp(58px,14vw,92px);font-weight:950;line-height:.95;letter-spacing:-.095em;margin:0 0 35px;padding-right:.08em;color:#f1f6ff;text-shadow:0 0 36px #91f3d633}
+.loader-coin-scene{width:142px;height:167px;position:relative;display:flex;align-items:flex-start;justify-content:center;margin:0 auto 25px}
+.loader-coin-scene::before{content:"";position:absolute;width:152px;height:152px;top:-8px;left:-5px;border-radius:50%;background:#ffbd4615;box-shadow:0 0 58px 22px #ffc45b1b;animation:loaderGlow 1.4s ease-in-out infinite alternate}
+.loader-coin-shadow{position:absolute;bottom:3px;width:100px;height:14px;border-radius:50%;background:#0008;filter:blur(6px);animation:loaderShadow 1.2s ease-in-out infinite}
+.loader-coin{width:136px;height:136px;position:relative;display:grid;place-items:center;border:5px solid #a96720;border-radius:50%;background:linear-gradient(135deg,#ffe6a0 5%,#ffbe43 38%,#e49b2e 70%,#ffd373 100%);box-shadow:inset 0 0 0 3px #ffdf91,inset 0 0 0 7px #cc8a2b,0 0 30px #ffb42e65;animation:loaderSpin 1.2s ease-in-out infinite;will-change:transform}
+.loader-coin::before{content:"";position:absolute;inset:14px;border:2px dashed #bd7927;border-radius:50%;box-shadow:inset 0 0 14px #9e5a1433}
+.loader-coin::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 20%,#fff9d43b 43%,#fff8dc88 49%,transparent 55%);pointer-events:none}
+.loader-coin-symbol{font-size:76px;font-weight:950;line-height:1;letter-spacing:-.1em;padding-right:7px;color:#8c501d;text-shadow:1px 2px 0 #fff0b077,-1px -1px 0 #ae6b23}
+@keyframes loaderSpin{0%{transform:scaleX(1) rotate(-9deg)}25%{transform:scaleX(.095) rotate(0deg)}50%{transform:scaleX(1) rotate(9deg)}75%{transform:scaleX(.095) rotate(0deg)}100%{transform:scaleX(1) rotate(-9deg)}}
+@keyframes loaderShadow{0%,50%,100%{transform:scaleX(1);opacity:.8}25%,75%{transform:scaleX(.24);opacity:.4}}
+@keyframes loaderGlow{from{opacity:.5}to{opacity:1}}
+.loader-readout{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:13px;font-weight:750;color:#a9bbcf}
+.loader-readout strong{color:#8df1d7;font:800 16px ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.loader-track{height:12px;padding:2px;border-radius:999px;background:#0a1421;border:1px solid #344a5b;overflow:hidden;box-shadow:0 5px 24px #02050e66}
+.loader-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#359f85,#6fe9be 75%,#c2ffed);box-shadow:0 0 13px #67e8c193;will-change:width}
+.loader-caption{font-size:11px;color:#8193aa;letter-spacing:.17em;text-transform:uppercase;font-weight:800;margin-top:17px}
+@media(prefers-reduced-motion:reduce){.loader-coin,.loader-coin-shadow,.loader-coin-scene::before{animation:none!important}}
+
+
+.rank-actions{display:flex;flex-direction:column;gap:7px}.leaderboard-button{border:1px solid #607c53;background:#263b31;color:#c4f7a9;border-radius:10px;font-weight:850;font-size:13px;padding:9px 12px;white-space:nowrap}.leaderboard-button:hover:not(:disabled){background:#36523d}.leader-modal{width:min(94vw,650px)}.leader-modal .modal-body{padding:16px 18px}.leader-toolbar{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-bottom:13px}.leader-status{font-size:11px;display:inline-flex;align-items:center;gap:6px;border:1px solid #46546c;background:#1c293a;border-radius:999px;padding:5px 10px;font-weight:800;color:#afc1d9}.leader-status:before{content:"";background:#8294a8;width:7px;height:7px;border-radius:50%}.leader-status.live{color:#a2f4bb;border-color:#456d57;background:#233c33}.leader-status.live:before{background:#8eefad;box-shadow:0 0 8px #91f5af66}.leader-refresh{font-size:12px;border-radius:9px;border:1px solid #3a4d66;background:#1e3046;padding:7px 11px;font-weight:750}.leader-refresh:hover:not(:disabled){background:#314b65}.leader-table{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}.leader-head,.leader-row{display:grid;grid-template-columns:35px minmax(0,1fr) minmax(70px,.75fr) 68px;gap:9px;align-items:center}.leader-head{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800;padding:2px 9px 5px}.leader-row{background:#101929;border:1px solid #2e3b53;padding:10px 9px;border-radius:11px;min-height:54px}.leader-row.own{border-color:#65b99c;background:#17332f}.leader-row.gold{border-color:#94723b;background:linear-gradient(95deg,#3c3024,#172132 75%)}.leader-place{font:900 19px ui-monospace,monospace;text-align:center;color:#d9e7ff}.leader-row.gold .leader-place{color:#ffd475}.leader-player{font-weight:850;font-size:14px;overflow-wrap:anywhere}.leader-rank{font-size:11px;margin-top:3px;font-weight:800}.leader-xp,.leader-best{text-align:right;font-weight:850;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}.leader-best{color:#a9bdd6}.leader-tag{font-size:9px;color:#a1f1d4;margin-left:5px;font-weight:850}.leader-fields{border-top:1px solid var(--line);padding-top:14px}.leader-fields h3{font-size:15px;margin:0 0 8px}.leader-label{font-size:12px;font-weight:750;color:var(--muted);display:block;margin-bottom:4px}.leader-input{width:100%;min-width:0;border:1px solid #3c4e68;border-radius:10px;background:#0b1628;color:var(--ink);padding:10px;margin-bottom:9px;font-size:16px}.leader-profile{display:flex;gap:7px;align-items:flex-start}.leader-profile .leader-input{flex:1}.leader-profile button{padding:10px 13px;white-space:nowrap;border-radius:10px;min-width:0}.leader-help{font-size:12px;line-height:1.5;color:var(--muted);margin:8px 0 12px}.leader-message{font-size:12px;color:#b6e6d4;line-height:1.45;min-height:17px;margin:9px 0}.leader-message.error{color:#ffadbb}.leader-setup{padding:10px 12px;border:1px solid #344762;border-radius:11px;background:#121d2e;margin-top:11px}.leader-setup summary{font-size:13px;font-weight:800;cursor:pointer;color:#c5dfed}.leader-setup form{margin-top:12px}.leader-setup .primary{width:100%}.leader-invite{width:100%;padding:10px 12px;border-radius:10px;background:#2a3e54;color:#d7e7f7;border:1px solid #3c516e;font-weight:800;font-size:13px}.leader-invite:hover:not(:disabled){background:#395671}.leader-empty{color:var(--muted);text-align:center;padding:14px;font-size:13px}.leader-code{font:12px ui-monospace,monospace;width:100%;resize:vertical;min-height:52px;background:#101827;color:#d8f0e7;border:1px solid #42536e;border-radius:8px;padding:8px;margin-top:8px}.leader-code[hidden],.leader-setup[hidden],.leader-message[hidden],.leader-invite[hidden]{display:none}.leader-footer{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}
+@media(max-width:720px){.rank-actions{gap:5px}.leaderboard-button{padding:7px 8px;font-size:10px}.leader-modal .modal-body{padding:11px}.leader-head,.leader-row{grid-template-columns:25px minmax(0,1fr) 68px 54px;gap:6px;padding-left:7px;padding-right:7px}.leader-xp,.leader-best{font-size:11px}.leader-place{font-size:16px}.leader-player{font-size:13px}.leader-rank{font-size:10px}.leader-head{font-size:9px}}
+
+
+.definition-card{display:flex;align-items:center;gap:12px;justify-content:space-between;width:100%;max-width:460px;background:#111c30d9;border:1px solid #314661;border-radius:13px;text-align:left;padding:11px 13px;margin:-5px 0 17px;min-height:76px;box-shadow:inset 3px 0 #65d9bb70}.definition-content{flex:1;min-width:0}.definition-label{letter-spacing:.095em;font-size:10px;font-weight:850;color:#82d9c2;display:flex;align-items:center;gap:5px}.definition-label span{font-size:12px}.definition-content p{margin:4px 0 0;line-height:1.45;font-size:14px;color:#d2dfeb;overflow-wrap:break-word}.definition-hear{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:0 0 49px;min-height:48px;border:1px solid #3b5b67;border-radius:10px;background:#1a3341;color:#adf1de;font-size:10px;font-weight:800;padding:5px}.definition-hear svg{width:20px;height:20px}.definition-hear:hover:not(:disabled){background:#2a4d56}.game.finished .definition-card{display:none}.voice-speed{display:grid;grid-template-columns:1fr auto;gap:3px;margin:13px 0 10px;font-size:12px;color:#b8c8dc;align-items:center}.voice-speed label{font-weight:700}.voice-speed strong{color:#a8e9d9;font-size:11px;font-variant-numeric:tabular-nums}.voice-speed input{grid-column:1/-1;width:100%;accent-color:var(--accent);margin:0;height:20px}.definition-toggle{font-size:12px;margin:0 0 7px}.voice-toggle .switch{flex-shrink:0}
+@media(max-width:720px){.definition-card{min-height:64px;padding:9px 10px;margin:-2px 0 12px;gap:8px}.definition-content p{font-size:12px}.definition-label{font-size:9px}.definition-hear{flex-basis:45px;min-height:43px}.settings{column-gap:10px;row-gap:8px}.settings .voice-speed{flex:1;min-width:130px;margin:0}.settings .definition-toggle{margin:0;flex:1;min-width:140px}.settings .voice-preview{width:auto;flex:1;min-width:103px}.settings .voice-toggle{gap:8px}.settings .voice-select{min-width:130px}}
+
+
+/* On-screen mechanical keyboard */
+.keyboard-panel{width:100%;max-width:610px;margin:18px 0 0;border:1px solid #2d4059;background:linear-gradient(150deg,#18243a,#0b1425);border-radius:17px;padding:12px 13px 13px;box-shadow:0 9px 22px #070d1770;text-align:left;--key-accent:#74ecd0}.keyboard-head{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin-bottom:10px}.keyboard-title{font-size:12px;font-weight:850;color:#b9c8e1;letter-spacing:.08em;text-transform:uppercase}.keyboard-options{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.keyboard-select{color:#cee1ee;border:1px solid #41516a;border-radius:8px;background:#162437;padding:5px 7px;font-size:12px;max-width:124px}.keyboard-option{padding:6px 8px;border-radius:8px;border:1px solid #435572;background:#19283b;font-size:11px;font-weight:800;color:#aabbd0;white-space:nowrap}.keyboard-option.active{color:#a4efd6;border-color:#4c8c79;background:#1e3939}.keyboard-option:hover:not(:disabled){background:#294158}.keyboard-body{display:flex;flex-direction:column;gap:7px;align-items:center;width:100%;padding:2px 0 5px}.keyboard-row{display:flex;gap:5px;justify-content:center;width:100%}.keyboard-key{position:relative;flex:1;max-width:48px;height:38px;display:grid;place-items:center;background:linear-gradient(#293a53,#203047);border:1px solid #405471;border-bottom:4px solid #111e30;border-radius:9px;box-shadow:0 2px 5px #070f1a88;color:#d9e7f6;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:850;font-size:15px;line-height:1;transition:transform .06s,background .09s,border-color .09s,color .09s;user-select:none;-webkit-user-select:none;touch-action:manipulation;padding:0;outline-offset:2px}.keyboard-key.backspace{flex:1.65;max-width:78px;font-size:19px}.keyboard-key.next-key{background:linear-gradient(#2a645c,#1b4944);border-color:#64dabd;border-bottom-color:#195148;color:#c5ffee;box-shadow:0 0 13px #5ee7bd42}.keyboard-key.hit{transform:translateY(3px);background:linear-gradient(#70e7bf,#4fae99);border-color:#95ffdc;border-bottom-color:#397e6e;color:#082c23}.keyboard-key.miss{transform:translateY(3px);background:linear-gradient(#b65469,#75394b);border-color:#ff8da7;border-bottom-color:#60273d;color:#fff3f6}.keyboard-key.erase{transform:translateY(3px);background:#39536b;border-color:#7bb6df;border-bottom-color:#243d51;color:#eef8ff}.keyboard-key:disabled{opacity:.58;cursor:default}.keyboard-key:not(:disabled):active{transform:translateY(3px)}.keyboard-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#8396b1;font-size:11px;margin-top:6px;min-height:18px}.keyboard-key-note{color:#78d9c0;font-weight:750}.keyboard-word-pop{animation:keyWordPop .44s ease}@keyframes keyWordPop{0%,100%{box-shadow:0 9px 22px #070d1770}35%{box-shadow:0 0 21px #67e8c165,inset 0 0 15px #67e8c120;border-color:#67e8c1}}.game.finished .keyboard-panel{display:none}
+@media(max-width:720px){.keyboard-panel{padding:9px 7px 10px;margin-top:13px;border-radius:12px}.keyboard-head{margin-bottom:8px;padding:0 3px}.keyboard-title{font-size:10px}.keyboard-options{gap:4px}.keyboard-option{font-size:10px;padding:6px}.keyboard-select{font-size:10px;padding:5px;max-width:86px}.keyboard-body{gap:5px}.keyboard-row{gap:3px}.keyboard-key{height:35px;max-width:unset;border-radius:6px;font-size:14px;border-bottom-width:3px;min-width:0}.keyboard-row:nth-child(2){width:92%}.keyboard-row:nth-child(3){width:88%}.keyboard-key.backspace{max-width:60px;font-size:17px}.keyboard-caption{font-size:9px;padding:0 3px}.keyboard-key-note{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.keyboard-key{transition:none}}
+
+
+/* Spelling Bee mode hides spelling, letter count, and key hints. */
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:18px;padding:4px;background:#0b1425;border:1px solid #263753;border-radius:12px}.mode-choice{font-size:12px;line-height:1.2;font-weight:850;border:1px solid transparent;background:transparent;color:#98abc6;border-radius:8px;padding:10px 4px;white-space:nowrap}.mode-choice.active{border-color:#59c5ad;background:#21433f;color:#b9f9e6}.mode-choice#modeBee.active{color:#ffe6a0;background:#4a4028;border-color:#dcae57}.mode-choice:disabled{opacity:.65}.mode-choice:hover:not(:disabled){background:#25384c}.bee-word{font-family:system-ui,sans-serif!important;letter-spacing:-.04em;font-size:clamp(26px,5vw,40px)!important;color:#ffda83;gap:11px;min-height:64px}.bee-word .bee-icon{font-size:29px;line-height:1}.bee-answer{display:none;width:100%;max-width:460px;margin-top:8px;min-height:0}.bee-mode .bee-answer{display:block}.bee-submit{width:100%;min-width:0;background:#f9d171;color:#302611;box-shadow:0 5px 20px #ffd16f1f}.bee-submit:hover:not(:disabled){background:#ffe6a3}.bee-feedback{min-height:19px;text-align:center;font-size:12px;font-weight:800;color:#b4c5da;margin:8px 0 0;line-height:1.4}.bee-feedback.good{color:#86efd0}.bee-feedback.bad{color:#ff9db0}.bee-feedback.skip{color:#ffdc8a}.game.finished .bee-answer{display:none}.game:not(.bee-mode) .bee-answer{display:none}.keyboard-key.pressed{transform:translateY(3px);background:#39536b;border-color:#93bcd2;border-bottom-color:#2a3d52;color:#e5f2ff}.bee-mode .reward{color:#ffd582}.bee-mode .typing:focus{border-color:#ffce6a;box-shadow:0 0 0 3px #ffce6a15}.bee-mode .word{margin-bottom:4px}
+@media(max-width:720px){.mode-switch{margin-bottom:12px}.mode-choice{padding:8px 4px;font-size:12px}.bee-word{font-size:28px!important;min-height:47px}.bee-word .bee-icon{font-size:24px}.bee-submit{padding:11px 15px}.bee-feedback{font-size:11px;margin-top:5px}}
+
+
+.duration-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:17px}.duration-option{background:#101b2d;border:1px solid #34445e;border-radius:8px;padding:9px 2px;font-weight:850;font-size:12px;color:#a3b6cf;white-space:nowrap;font-variant-numeric:tabular-nums}.duration-option.active{background:#244a43;border-color:#6cdebd;color:#c5ffec}.duration-option:hover:not(:disabled){background:#2c4259}.duration-option:disabled{opacity:.66}
+@media(max-width:720px){.duration-picker{margin-bottom:12px}.duration-option{font-size:12px;padding:8px 3px}}
+
+</style>
+</head>
+<body>
+
+<div id="startupLoader" role="region" aria-label="COB TYPE loading screen">
+ <div class="loader-content">
+  <div class="loader-name">COBY</div>
+  <div class="loader-coin-scene" aria-hidden="true"><div class="loader-coin-shadow"></div><div class="loader-coin"><span class="loader-coin-symbol">C</span></div></div>
+  <div class="loader-readout"><span id="loaderPhase" role="status">Starting game…</span><strong id="loaderPercent">0%</strong></div>
+  <div class="loader-track" id="loaderTrack" role="progressbar" aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="loader-fill" id="loaderFill"></div></div>
+  <div class="loader-caption">COB TYPE</div>
+  <noscript><p>Enable JavaScript to play COB TYPE.</p></noscript>
+ </div>
+</div>
+<main inert aria-busy="true">
+<header class="top"><div class="logo"><div class="logo-mark">C_</div><div>COB<span>TYPE</span></div></div><div class="wallet" id="wallet"><span class="coin">C</span><div><small>COB COINS</small><strong id="balance">0</strong></div></div></header>
+<section class="intro"><div class="eyebrow">Typing arcade</div><h1>Type fast. Get rich.</h1><p>Each letter in a completed word earns 1 COB coin and 1 rank XP.</p></section>
+
+<section class="panel rank-strip" id="rankStrip" aria-label="Rank progression">
+  <div class="rank-emblem" id="rankEmblem"><div id="rankNumber">01</div><span>RANK</span></div>
+  <div><div class="rank-title"><strong class="rank-name" id="rankName">Newbie</strong><span class="rank-xp" id="rankXP">0 XP</span><span class="admin-tag" id="adminTag" hidden>OWNER</span></div>
+    <div class="rank-track" role="progressbar" id="rankBar" aria-label="Progress toward next rank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="rank-progress" id="rankProgress"></div></div>
+    <p class="rank-message" id="rankMessage"></p>
+  </div>
+  <div class="rank-actions"><button class="leaderboard-button" id="showLeaderboard">🏆 Leaderboard</button><button class="rank-button" id="showRanks">All 40 ranks</button></div>
+</section>
+<div class="content">
+<aside class="panel side">
+
+<h2 class="section-title">Game mode</h2>
+<div class="mode-switch" role="group" aria-label="Game mode">
+ <button class="mode-choice active" id="modeTyping" type="button" aria-pressed="true">⌨ Typing</button>
+ <button class="mode-choice" id="modeBee" type="button" aria-pressed="false">🐝 Spelling Bee</button>
+</div>
+<h2 class="section-title">Round length</h2>
+<div class="duration-picker" id="durationPicker" role="group" aria-label="Round length">
+ <button class="duration-option active" type="button" data-seconds="60" aria-pressed="true">60s</button>
+ <button class="duration-option" type="button" data-seconds="80" aria-pressed="false">80s</button>
+ <button class="duration-option" type="button" data-seconds="120" aria-pressed="false">120s</button>
+ <button class="duration-option" type="button" data-seconds="140" aria-pressed="false">140s</button>
+</div>
+<h2 class="section-title">Difficulty</h2>
+<div class="difficulty" id="levels"></div>
+
+<div class="settings"><h2 class="section-title">Voice studio</h2>
+ <div class="voice-toggle"><span>Read words aloud</span><button class="switch on" id="voiceToggle" type="button" role="switch" aria-checked="true" aria-label="Read words aloud"></button></div>
+ <select class="select" id="voiceSelect" aria-label="Narrator voice"><option value="">Natural male (auto)</option></select>
+ <div class="voice-speed"><label for="narrationRate">Speech speed</label><strong id="rateValue">0.95×</strong><input id="narrationRate" type="range" min="0.70" max="1.15" step="0.05" value="0.95" aria-label="Narration speed"></div>
+ <div class="voice-toggle definition-toggle"><span>Read definitions too</span><button class="switch" id="autoDefinition" type="button" role="switch" aria-checked="false" aria-label="Read definitions automatically"></button></div>
+ <button id="previewVoice" type="button" class="voice-preview" aria-label="Preview narrator voice">▶ Preview voice</button>
+ <p class="hint" id="voiceHint">Finding a natural male voice…</p>
+</div>
+
+</aside>
+<section class="panel game" id="game">
+<div class="stats"><div class="stat"><label>Time left</label><strong id="time">60s</strong></div><div class="stat"><label>WPM</label><strong id="wpm">0</strong></div><div class="stat"><label>Accuracy</label><strong id="accuracy">100%</strong></div><div class="stat"><label>Earned</label><strong id="earned">+0</strong></div></div>
+<div class="time-track"><div class="time-fill" id="timeFill"></div></div>
+<div class="arena">
+<div class="status" id="status">Ready to type?</div>
+<div class="word" id="word" aria-label="Current word"></div>
+<div class="reward" id="reward"><span class="mini-coin">C</span><span id="rewardText">1 coin per letter</span></div>
+
+<div class="definition-card" id="definitionCard" aria-label="Word definition">
+ <div class="definition-content"><div class="definition-label"><span aria-hidden="true">◈</span> WORD MEANING</div><p id="definitionText"></p></div>
+ <button id="hearDefinition" class="definition-hear" type="button" title="Hear definition" aria-label="Hear the definition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5zM15 9a4 4 0 010 6M18 6a8 8 0 010 12"/></svg><span>Listen</span></button>
+</div>
+<div class="completion" id="completion"><h2>Time's up!</h2><div class="big-reward" id="finalCoins">+0 COB</div><p id="finalSummary"></p></div>
+<div class="type-row"><label class="sr-only" for="typing">Type the current word</label><input id="typing" class="typing" type="text" placeholder="Type the word here…" disabled autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done"><button id="hear" class="hear" aria-label="Hear word again" title="Hear word again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5zM15 9a4 4 0 010 6M18 6a8 8 0 010 12"/></svg></button></div>
+
+<div class="bee-answer"><button class="primary bee-submit" id="beeSubmit" type="button" disabled>Submit spelling ↵</button><p class="bee-feedback" id="beeFeedback" role="status" aria-live="polite">Listen to the word and type your answer.</p></div>
+<div class="actions"><button class="primary" id="start">Start round</button><button class="secondary" id="skip" disabled>Skip word</button></div>
+<section class="keyboard-panel" id="keyboardPanel" aria-label="On-screen typing keyboard">
+ <div class="keyboard-head"><span class="keyboard-title">Mechanical keyboard</span><div class="keyboard-options">
+ <select class="keyboard-select" id="keyProfile" aria-label="Keyboard sound style"><option value="thock">Thocky</option><option value="cream">Creamy</option><option value="click">Clicky</option></select>
+ <button class="keyboard-option active" id="keySoundToggle" type="button" aria-pressed="true" aria-label="Keyboard sound on or off">🔊 Sound</button>
+ <button class="keyboard-option" id="touchKeyboard" type="button" aria-pressed="false" aria-label="Use the on-screen keyboard instead of the system keyboard">Touch keys</button>
+ </div></div>
+ <div class="keyboard-body" id="keyboardKeys"></div>
+ <div class="keyboard-caption"><span id="keyboardHint">Type on your keyboard or tap the keys.</span><strong class="keyboard-key-note" id="keyboardNote"></strong></div>
+</section>
+
+</div>
+<div class="next-area"><div class="next-wrap"><div class="next-label">Up next</div><div class="next-words" id="next"></div></div><div class="streak">PERFECT STREAK<strong id="streak">0</strong></div></div>
+</section>
+</div>
+<footer class="foot"><span>60–140-second rounds • <b>COB coins save automatically</b></span><div class="foot-actions"><span>Local progress</span><button class="owner-button" id="showAdmin">Owner panel</button></div></footer>
+</main>
+
+<div class="rank-alert" id="rankAlert" role="status" hidden></div>
+
+<dialog class="modal leader-modal" id="leaderDialog">
+ <div class="modal-header"><div><h2>🏆 Friends leaderboard</h2><p>Compete for the highest naturally earned XP.</p></div><button class="close-modal" id="closeLeaderboard" aria-label="Close leaderboard" type="button">×</button></div>
+ <div class="modal-body">
+  <div class="leader-toolbar"><span id="leaderStatus" class="leader-status">Not connected</span><button id="leaderRefresh" class="leader-refresh" type="button" disabled>↻ Refresh</button></div>
+  <div class="leader-head"><span>#</span><span>Player / Rank</span><span style="text-align:right">Earned XP</span><span style="text-align:right">Best round</span></div>
+  <div class="leader-table" id="leaderRows"></div>
+  <p class="leader-help" id="leaderEmpty">Connect your shared online board to see your friends' scores.</p>
+  <div class="leader-fields">
+   <h3>Your player profile</h3>
+   <label class="leader-label" for="leaderName">Nickname (no real names required)</label>
+   <form class="leader-profile" id="leaderProfile"><input id="leaderName" class="leader-input" autocomplete="off" maxlength="20" placeholder="Your gaming nickname" required><button type="submit" class="primary" id="leaderJoin">Join &amp; sync</button></form>
+   <button class="leader-invite" id="leaderInvite" type="button" hidden>Copy invite link for friends</button><textarea class="leader-code" id="leaderInviteURL" aria-label="Copy this friend invite link" readonly hidden></textarea>
+   <p class="leader-message" id="leaderMessage" role="status"></p>
+   <details class="leader-setup" id="leaderSetup"><summary>Connect the shared database</summary><p class="leader-help">Only the host needs to do this once. Enable anonymous sign-ins and run the supplied SQL file in your Supabase project. Use the public publishable key, never a secret or service-role key.</p>
+   <form id="leaderConnect"><label class="leader-label" for="leaderProject">Project URL</label><input class="leader-input" id="leaderProject" placeholder="https://your-project.supabase.co" type="url" autocomplete="off" required><label class="leader-label" for="leaderApiKey">Public publishable key</label><input class="leader-input" id="leaderApiKey" placeholder="sb_publishable_…" autocomplete="off" required><button class="primary" type="submit">Save connection</button></form></details>
+   <p class="leader-footer">Scores and nicknames are shared with players who join this board. Rank changes from the owner panel do not change naturally earned XP. Scores are submitted by the browser, so this is a casual competition, not an anti-cheat service.</p>
+  </div>
+ </div>
+</dialog>
+
+<dialog class="modal" id="ranksDialog"><div class="modal-header"><div><h2>Rank ladder</h2><p>40 ranks to grind. One XP per completed letter.</p></div><button class="close-modal" id="closeRanks" aria-label="Close rank ladder" type="button">×</button></div><div class="modal-body"><div class="rank-list" id="rankList"></div></div></dialog>
+<dialog class="modal" id="adminDialog"><div class="modal-header"><div><h2>Owner panel</h2><p>Change your rank on this device.</p></div><button class="close-modal" id="closeAdmin" aria-label="Close owner panel" type="button">×</button></div>
+<div class="modal-body">
+<form class="admin-form" id="adminLogin"><p class="admin-detail">Enter your private owner key to unlock the rank controls.</p><label for="adminKey">Owner key</label><input id="adminKey" class="admin-field" type="password" autocomplete="off" autocapitalize="characters" required><button class="primary" id="adminUnlock" type="submit">Unlock owner panel</button></form>
+<form class="admin-form" id="adminControls" hidden><p class="admin-detail">Choose any of the 40 ranks. This sets your XP to that rank's starting point without changing your COB balance or anyone else's progress.</p><label for="rankSelect">Set your rank</label><select class="admin-field" id="rankSelect"></select><div class="admin-actions"><button class="primary" type="submit">Apply rank</button><button class="secondary" type="button" id="restoreRank">Restore earned rank</button><button class="secondary" type="button" id="lockAdmin">Lock owner panel</button></div></form>
+<p class="admin-message" id="adminMessage" role="status"></p></div></dialog>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function startStartupLoader(){
+ const loader=$('startupLoader'),bar=$('loaderFill'),track=$('loaderTrack'),percentage=$('loaderPercent'),phase=$('loaderPhase'),main=document.querySelector('main');
+ // Deliberately uneven interpolation gives the cosmetic startup sequence convincing pauses.
+ const checkpoints=[[0,0],[450,4],[1200,17],[2200,17],[3150,35],[3600,45],[5000,45],[6000,64],[6550,68],[7750,68],[8600,83],[9250,92],[10600,92],[11400,98],[11750,100],[12000,100]];
+ const phases=[[0,'Starting game…'],[17,'Preparing word banks…'],[45,'Restoring rank progress…'],[68,'Preparing narrator…'],[92,'Finishing startup…'],[100,'Ready!']];
+ const started=performance.now();let frameId=0,done=false,lastValue=-1,lastPhase='';
+ function renderLoading(progress){
+  const integer=Math.floor(progress);
+  if(integer!==lastValue){percentage.textContent=integer+'%';track.setAttribute('aria-valuenow',String(integer));lastValue=integer;}
+  bar.style.width=progress+'%';
+  let label=phases[0][1];for(const [threshold,name] of phases){if(progress>=threshold)label=name;}
+  if(label!==lastPhase){lastPhase=label;phase.textContent=label;}
+ }
+ function finish(){if(done)return;done=true;cancelAnimationFrame(frameId);renderLoading(100);loader.hidden=true;main.inert=false;main.removeAttribute('aria-busy');document.body.style.overflow='';}
+ function frame(now){
+  if(done)return;
+  const elapsed=Math.max(0,now-started);
+  if(elapsed>=12000){finish();return;}
+  let n=1;while(n<checkpoints.length-1&&elapsed>=checkpoints[n][0])n++;
+  const [t0,p0]=checkpoints[n-1],[t1,p1]=checkpoints[n];
+  const fraction=Math.max(0,Math.min(1,(elapsed-t0)/(t1-t0)));
+  const eased=fraction*fraction*(3-2*fraction);
+  renderLoading(p0+(p1-p0)*eased);
+  frameId=requestAnimationFrame(frame);
+ }
+ document.body.style.overflow='hidden';
+ renderLoading(0);
+ frameId=requestAnimationFrame(frame);
+ setTimeout(finish,12000);
+}
+
+startStartupLoader();
+const LEVELS=[
+{name:'Easy',color:'#6ae9ac',detail:'3–4 letters',words:'sun moon cat dog fish bird star sky tree rain snow wind fire rock gold blue red pink frog leaf boat ship road car bike cake milk pear plum lime kiwi bear lion wolf fox deer seal crab ant bee owl bat duck swan game play jump run jog walk swim wave sand lake hill cave book page pen ink desk lamp door wall roof room bell ring code byte data chip card coin cash gem key lock gift box toy ball cube dice race goal win chip sock shoe hat coat kite nest egg seed rose iris fern moss fern pine oak mint corn pea yam rice bean soup taco pie bun jam salt lime'.split(' ').filter(x=>x.length>=3&&x.length<=4)},
+{name:'Normal',color:'#5dd3ff',detail:'5–7 letters',words:'apple banana orange cherry grape peach lemon mango galaxy planet rocket comet meteor orbit nebula solar lunar velvet thunder cloud storm breeze forest jungle flower cactus island ocean river stream valley canyon summit desert mountain silver copper bronze crystal diamond emerald ruby sapphire coding typing keyboard screen pixel sprite energy racing driver engine wheels turbo speed boost drift flight glider pilot launch travel portal bridge tunnel castle knight wizard dragon shield sword puzzle arcade level player points tokens coins victory mission quest secret hidden magic power glitch button switch smooth motion breeze soccer tennis skiing skate penguin kitten puppy dolphin rabbit koala panda turtle lizard hamster'.split(' ').filter(x=>x.length>=5&&x.length<=7)},
+{name:'Hard',color:'#ffd36d',detail:'8–11 letters',words:'keyboard astronaut spaceship pineapple waterfall lemonade chocolate sunflower blueberry raspberry strawberry adventure lightning hurricane tornadoes earthquake volcanoes mountain rainforest crocodile alligator butterfly dragonfly helicopter telescope microscope necklace spaceship satellite fireworks basketball volleyball gymnastics skateboard snowboarding speedometer transmission acceleration laboratory chemistry electricity electronic computer processor internet password algorithm animation graphics simulation developer programming interface inventory collection legendary champion dangerous mysterious invisible treasure dungeon midnight spaceship universe stardust atmosphere evolution discovery engineer technology mechanical magnetic velocity momentum particle gravity robotics powerful explosive tremendous beautiful fantastic enormous incredible'.split(' ').filter(x=>x.length>=8&&x.length<=11)},
+{name:'Expert',color:'#ff9e65',detail:'12–17 letters',words:'acceleration extraordinary transportation communication congratulations internationally misunderstanding determination transformation championship encyclopedia imagination perseverance responsibility constellation interstellar astronomical gravitational extraterrestrial electromagnetic thermodynamics biotechnology autobiography characterization environmentally biodegradable sustainability architectural cardiovascular photosynthesis microorganism experimentation cryptographic synchronization authentication configuration documentation computational cryptocurrency virtualization infrastructure troubleshooting unconventional multiplatform compatibility functionality customization stereophonic pronunciation unpredictability counterclockwise'.split(' ').filter(x=>x.length>=12&&x.length<=17)},
+{name:'Extreme',color:'#ff739e',detail:'18+ letters',words:'electroencephalography electroencephalogram electroencephalographic counterrevolutionary counterrevolutionaries internationalization institutionalization interdisciplinary intergovernmentalization incomprehensibility overintellectualization uncharacteristically indistinguishability telecommunications disproportionateness deinstitutionalization hyperresponsiveness magnetohydrodynamics psychopharmacology neuropsychopharmacology ophthalmoneurology immunohistochemistry spectrophotometrically thermoelectromotive electrophysiological electrocardiographic anthropomorphization crystallographically bioluminescence ultramicroscopically anticonstitutionalism multidimensionality disestablishmentarianism antidisestablishmentarianism supercalifragilisticexpialidocious pneumonoultramicroscopicsilicovolcanoconiosis'.split(' ').filter(x=>x.length>=18)}
+];
+const DEFINITIONS=Object.freeze({"sun":"The star at the center of our solar system.","moon":"A natural object that orbits a planet.","cat":"A small furry animal often kept as a pet.","dog":"A domesticated animal known for companionship.","fish":"An animal that lives in water and usually breathes through gills.","bird":"An animal with feathers and a beak.","star":"A huge, glowing ball of hot gas in space.","sky":"The area above Earth that we see when looking up.","tree":"A tall plant with a woody trunk and branches.","rain":"Water droplets that fall from clouds.","snow":"Frozen water crystals that fall from the sky.","wind":"Air moving from one place to another.","fire":"Heat and light produced when something burns.","rock":"A naturally occurring solid piece of mineral material.","gold":"A shiny yellow metal often used in jewelry.","blue":"The color of a clear daytime sky.","red":"The color of a ripe strawberry.","pink":"A pale color made by mixing red and white.","frog":"An amphibian with strong back legs that can jump.","leaf":"A usually flat green part of a plant.","boat":"A small vehicle that travels on water.","ship":"A large vessel that travels on water.","road":"A prepared route for vehicles or people to travel on.","car":"A wheeled motor vehicle used for transportation.","bike":"A two-wheeled vehicle, usually powered by pedals or a motor.","cake":"A sweet baked food made with ingredients such as flour and sugar.","milk":"A liquid produced by mammals to nourish their young.","pear":"A sweet fruit with a rounded bottom and narrower top.","plum":"A juicy fruit with smooth skin and a large seed inside.","lime":"A small sour citrus fruit, usually green.","kiwi":"A small brown-skinned fruit with green or golden flesh.","bear":"A large mammal with thick fur and powerful paws.","lion":"A large wild cat that lives in parts of Africa and Asia.","wolf":"A wild animal related to dogs that often lives in packs.","fox":"A small wild canine with a bushy tail.","deer":"A hoofed mammal; many male deer grow antlers.","seal":"A marine mammal with flippers.","crab":"A crustacean with a hard shell and claws.","ant":"A small insect that often lives in a colony.","bee":"An insect that collects nectar and pollen.","owl":"A bird of prey often active at night.","bat":"A mammal capable of true flight.","duck":"A water bird with a broad, flat bill.","swan":"A large water bird with a long neck.","game":"An activity played for fun, competition or a challenge.","play":"To take part in an activity for fun.","jump":"To push yourself off the ground and into the air.","run":"To move quickly on your feet.","jog":"To run at a slow, steady pace.","walk":"To move on foot at an ordinary pace.","swim":"To move through water using your body or limbs.","wave":"A rising and falling movement, often seen on water.","sand":"Tiny grains of rock and minerals.","lake":"A large body of water surrounded by land.","hill":"An area of land raised above its surroundings.","cave":"A natural hollow space in rock or underground.","book":"A collection of written or printed pages.","page":"One side of a sheet in a book or document.","pen":"A tool used to write with ink.","ink":"Colored liquid used for writing or printing.","desk":"A table designed for writing or working.","lamp":"A device that produces light.","door":"A movable barrier used to enter or leave a space.","wall":"An upright structure that divides or encloses a space.","roof":"The top covering of a building.","room":"An enclosed part of a building.","bell":"An object that produces a ringing sound.","ring":"A small circular band, often worn on a finger.","code":"A set of symbols or instructions with a particular meaning.","byte":"A unit of digital information equal to eight bits.","data":"Information that can be collected, stored or processed.","chip":"A tiny piece of electronic material containing circuits.","card":"A small flat piece of paper, plastic or similar material.","coin":"A small round piece of money, usually made of metal.","cash":"Money in the form of coins and paper bills.","gem":"A precious or attractive stone.","key":"A tool used to open a lock.","lock":"A device used to prevent something from being opened.","gift":"Something given to another person without payment.","box":"A container with flat sides and usually a lid.","toy":"An object intended for play.","ball":"A round object used in many games and sports.","cube":"A three-dimensional shape with six equal square faces.","dice":"Small marked cubes or other shapes used to generate random results.","race":"A competition to see who finishes fastest.","goal":"Something a person aims to achieve.","win":"To succeed in a game, contest or competition.","sock":"A soft covering worn on the foot.","shoe":"A protective covering worn on the foot.","hat":"A covering worn on the head.","coat":"An outer garment worn for warmth or protection.","kite":"A lightweight object flown in the wind on a string.","nest":"A structure built by an animal as a shelter or place for eggs.","egg":"A reproductive structure laid by many animals.","seed":"A part of a plant that can grow into a new plant.","rose":"A flowering plant often known for fragrant blooms and thorns.","iris":"The colored part of the eye that controls the pupil's size.","fern":"A plant with divided leaves that reproduces using spores.","moss":"A small non-flowering plant that often grows in damp places.","pine":"An evergreen tree with needle-like leaves.","oak":"A type of tree that produces acorns.","mint":"An herb known for its fresh smell and flavor.","corn":"A plant grown for its large ears of edible kernels.","pea":"A small round seed eaten as a vegetable.","yam":"A starchy edible root vegetable.","rice":"Small edible grains grown on a grass plant.","bean":"An edible seed from certain plants.","soup":"A liquid food made by cooking ingredients in broth or water.","taco":"A folded tortilla filled with meat, vegetables or other foods.","pie":"A baked dish with a pastry crust and a filling.","bun":"A small round bread roll.","jam":"A sweet spread made by cooking fruit and sugar.","salt":"A crystalline substance commonly used to flavor food.","apple":"A round fruit that grows on an apple tree.","banana":"A long curved fruit with a soft inside and peel.","orange":"A citrus fruit with a juicy, segmented interior.","cherry":"A small round fruit with a hard pit.","grape":"A small juicy fruit that grows in bunches.","peach":"A soft, juicy fruit with fuzzy skin and a large pit.","lemon":"A yellow citrus fruit with a sour taste.","mango":"A sweet tropical fruit with a single large seed.","galaxy":"A huge collection of stars, gas, dust and other matter.","planet":"A large natural object that orbits a star.","rocket":"A vehicle or device propelled by rapidly expelled gas.","comet":"An icy object that can form a glowing tail near the Sun.","meteor":"The streak of light seen when a space rock enters an atmosphere.","orbit":"The curved path an object follows around another object.","nebula":"A large cloud of gas and dust in space.","solar":"Relating to the Sun.","lunar":"Relating to the Moon.","velvet":"A soft fabric with a dense, smooth pile.","thunder":"The loud sound caused by lightning heating the air.","cloud":"A visible collection of tiny water droplets or ice crystals in the air.","storm":"A period of severe weather, often with strong wind or rain.","breeze":"A light, gentle wind.","forest":"A large area covered mainly with trees.","jungle":"A dense area of tropical vegetation.","flower":"The reproductive part of many plants, often colorful.","cactus":"A plant adapted to dry conditions, often with spines.","island":"Land completely surrounded by water.","ocean":"A vast body of salt water.","river":"A natural stream of water flowing toward a lake, sea or another river.","stream":"A small flowing body of water.","valley":"A low area of land between hills or mountains.","canyon":"A deep valley with steep sides.","summit":"The highest point of a mountain.","desert":"A region that receives very little precipitation.","silver":"A shiny, gray-white metal.","copper":"A reddish-brown metal that conducts electricity well.","bronze":"A metal alloy made mainly of copper and usually tin.","crystal":"A solid whose particles form a repeating, ordered pattern.","diamond":"A very hard form of carbon often used as a gemstone.","emerald":"A green variety of the mineral beryl.","coding":"Writing instructions that computers can execute.","typing":"Entering text using a keyboard or other input device.","screen":"A surface that displays visual information.","pixel":"A tiny individual element of a digital image.","sprite":"A movable two-dimensional graphic used in games or animation.","energy":"The ability to do work or cause change.","racing":"Competing to see who finishes fastest.","driver":"A person who operates a vehicle.","engine":"A machine that converts energy into motion or work.","wheels":"Circular parts that turn to help something move.","turbo":"A device that uses exhaust energy to force more air into an engine.","speed":"How quickly something moves or happens.","boost":"An increase in power, speed or performance.","drift":"To move gradually sideways or away from a course.","flight":"The act or process of flying.","glider":"An aircraft designed to fly without engine power during most of its flight.","pilot":"A person who controls an aircraft or spacecraft.","launch":"To send something off or begin an activity.","travel":"To go from one place to another.","portal":"An entrance or gateway to another place or system.","bridge":"A structure that allows people or vehicles to cross an obstacle.","tunnel":"A passage running under the ground or through an obstacle.","castle":"A large fortified building.","knight":"A historical warrior who was often trained to fight on horseback.","wizard":"A fictional person who performs magic.","dragon":"A legendary reptile-like creature, often shown with wings.","shield":"A protective object used to block attacks.","sword":"A weapon with a long blade and handle.","puzzle":"A problem or game that requires thought to solve.","arcade":"A place or collection of games designed for entertainment.","level":"A stage or degree of difficulty in a game.","player":"A person who participates in a game.","points":"Units used to measure a score.","tokens":"Small objects or digital units representing value or access.","coins":"Small pieces of money or virtual game currency.","victory":"Success in a competition or struggle.","mission":"A specific task or goal to complete.","quest":"A search or journey toward a particular goal.","secret":"Information kept hidden from others.","hidden":"Not easily seen, found or known.","magic":"The use of supernatural powers in stories or illusions.","power":"The ability to act, influence something or perform work.","glitch":"A small, unexpected malfunction in a system.","button":"A control that can be pressed to perform an action.","switch":"A device or control used to change a state.","smooth":"Even in texture or free of sudden changes.","motion":"The act or process of moving.","soccer":"A team sport in which players mainly use their feet to score goals.","tennis":"A sport played by hitting a ball over a net with rackets.","skiing":"Moving over snow using long narrow equipment called skis.","skate":"To glide using skates or a skateboard.","penguin":"A flightless seabird adapted for swimming.","kitten":"A young cat.","puppy":"A young dog.","dolphin":"An intelligent aquatic mammal related to whales.","rabbit":"A small mammal with long ears and strong back legs.","koala":"An Australian marsupial that mainly eats eucalyptus leaves.","panda":"A bear from China known for black-and-white fur.","turtle":"A reptile with a protective shell.","lizard":"A reptile with a long body, usually with four legs.","hamster":"A small rodent often kept as a pet.","keyboard":"A device with keys used to enter letters, numbers and commands.","astronaut":"A person trained to travel and work in space.","spaceship":"A vehicle designed to travel through space.","pineapple":"A tropical fruit with a rough outer skin and sweet flesh.","waterfall":"Water flowing over a steep drop in the land.","lemonade":"A drink made with lemon juice, water and usually sugar.","chocolate":"A food made from cacao beans, often sweetened.","sunflower":"A tall plant with a large yellow flower head.","blueberry":"A small blue or purple edible berry.","raspberry":"A soft red, black or golden fruit formed from tiny segments.","strawberry":"A sweet red fruit with small seeds on its surface.","adventure":"An exciting or unusual experience.","lightning":"A sudden electrical discharge in the atmosphere.","hurricane":"A powerful rotating tropical storm with very strong winds.","tornadoes":"Rapidly rotating columns of air extending from storms to the ground.","earthquake":"Shaking of the ground caused by movement in Earth's crust.","volcanoes":"Openings in Earth's surface where molten rock and gases can escape.","mountain":"A high natural landform rising steeply above its surroundings.","rainforest":"A dense forest that receives a large amount of rainfall.","crocodile":"A large semiaquatic reptile with strong jaws and a long snout.","alligator":"A large reptile related to crocodiles, usually with a broad snout.","butterfly":"An insect with two pairs of often colorful wings.","dragonfly":"A flying insect with large eyes and two pairs of long wings.","helicopter":"An aircraft lifted and controlled by rotating blades.","telescope":"An instrument used to observe distant objects.","microscope":"An instrument used to see objects too small for the naked eye.","necklace":"Jewelry worn around the neck.","satellite":"An object that orbits a planet or another celestial body.","fireworks":"Devices that create bright colors and sounds when ignited.","basketball":"A sport in which players try to throw a ball through a hoop.","volleyball":"A sport in which teams hit a ball over a net.","gymnastics":"A sport involving strength, balance, flexibility and acrobatic movement.","skateboard":"A short board with wheels used for riding and doing tricks.","speedometer":"An instrument that measures the speed of a vehicle.","laboratory":"A place equipped for scientific tests and experiments.","chemistry":"The science of substances, their properties and reactions.","electricity":"Energy associated with electric charges and their movement.","electronic":"Operating through circuits that control electrical signals.","computer":"A machine that processes and stores information.","processor":"A component that executes instructions and processes data.","internet":"A worldwide network of interconnected computer networks.","password":"A secret set of characters used to access an account or system.","algorithm":"A defined sequence of steps for solving a problem.","animation":"Creating the appearance of motion from a series of images.","graphics":"Visual images, designs or representations.","simulation":"A model or imitation of a process or system.","developer":"A person who creates or improves software or other products.","programming":"The process of creating instructions for computers.","interface":"A point where a person or system interacts with another system.","inventory":"A list or collection of available items.","collection":"A group of things gathered together.","legendary":"Extremely famous or remarkable, or belonging to a legend.","champion":"A person or team that wins a major competition.","dangerous":"Capable of causing harm or injury.","mysterious":"Difficult to understand or explain.","invisible":"Unable to be seen.","treasure":"Valuable objects or something highly prized.","midnight":"Twelve o'clock at night.","universe":"All space, time, matter and energy.","stardust":"Tiny grains of material formed by stars or found in space.","atmosphere":"The layer of gases surrounding a celestial body.","evolution":"Change in inherited characteristics of populations across generations.","discovery":"The act of finding something previously unknown.","engineer":"A person who designs, builds or improves technical systems.","technology":"The application of knowledge and tools to solve practical problems.","mechanical":"Relating to machines or moving parts.","magnetic":"Relating to the forces produced by magnets or moving electric charges.","velocity":"Speed in a particular direction.","momentum":"A measure of an object's motion, equal to mass times velocity.","particle":"A very small piece or unit of matter.","robotics":"The field of designing, building and controlling robots.","powerful":"Having great strength, influence or ability.","explosive":"Able to release energy suddenly with great force.","tremendous":"Extremely large, great or impressive.","beautiful":"Very pleasing to the senses or mind.","fantastic":"Extraordinary, wonderful or highly imaginative.","enormous":"Extremely large.","incredible":"So remarkable that it is difficult to believe.","acceleration":"The rate at which velocity changes over time.","extraordinary":"Very unusual, remarkable or exceptional.","transportation":"The movement of people or goods from one place to another.","communication":"The exchange of information or ideas.","congratulations":"An expression of praise for someone's success.","internationally":"Involving or occurring across multiple countries.","misunderstanding":"A failure to understand something correctly.","determination":"A firm decision or the resolve to achieve a goal.","transformation":"A significant change in form, appearance or character.","championship":"A competition or title that determines a champion.","encyclopedia":"A reference work containing information on many subjects.","perseverance":"Continuing to work toward a goal despite difficulties.","responsibility":"A duty or obligation to act or care for something.","constellation":"A recognized pattern or region of stars in the sky.","interstellar":"Located or occurring between stars.","astronomical":"Relating to astronomy, or extremely large.","gravitational":"Relating to gravity, the attraction between masses.","extraterrestrial":"Originating or existing beyond Earth.","electromagnetic":"Relating to interacting electric and magnetic fields.","thermodynamics":"The study of heat, energy, work and their relationships.","biotechnology":"Using living organisms or biological processes to make useful products.","autobiography":"A person's written account of their own life.","characterization":"The process of describing or developing the qualities of a person or thing.","environmentally":"In relation to the natural environment.","biodegradable":"Able to be broken down naturally by living organisms.","sustainability":"Using resources in ways that can continue without lasting harmful depletion.","architectural":"Relating to the design and construction of buildings.","cardiovascular":"Relating to the heart and blood vessels.","photosynthesis":"The process by which plants and some organisms use light to make chemical energy.","microorganism":"A living organism too small to see clearly without a microscope.","experimentation":"The practice of testing ideas through controlled observations or trials.","cryptographic":"Relating to techniques for protecting information using mathematical methods.","synchronization":"Coordinating events or systems so they happen at the same time or pace.","authentication":"The process of verifying an identity or the genuineness of something.","configuration":"The arrangement or settings of a system.","documentation":"Written information explaining or recording how something works.","computational":"Involving calculation or computer-based processing.","cryptocurrency":"A digital asset that uses cryptography and a network to record transactions.","virtualization":"Creating software-based versions of physical computing resources.","infrastructure":"The basic systems and facilities that support an organization or society.","troubleshooting":"Identifying and solving faults or problems.","unconventional":"Different from what is normally done or accepted.","multiplatform":"Designed to work on more than one device, operating system or platform.","compatibility":"The ability of things to work together without conflict.","functionality":"The functions or capabilities that a system provides.","customization":"Changing something to suit personal needs or preferences.","stereophonic":"Producing sound through two or more channels to create spatial separation.","pronunciation":"The way a word or language is spoken.","unpredictability":"The quality of being difficult to predict.","counterclockwise":"Moving in the direction opposite to a clock's hands.","electroencephalography":"The process of recording the electrical activity of the brain.","electroencephalogram":"A recording or test result showing the brain's electrical activity.","electroencephalographic":"Relating to recordings of the brain's electrical activity.","counterrevolutionary":"Opposing or working to reverse a revolution.","counterrevolutionaries":"People who oppose or work to reverse a revolution.","internationalization":"The process of adapting something for use across different countries.","institutionalization":"The process of establishing something as an accepted institution or practice.","intergovernmentalization":"The process of making an activity or arrangement involve cooperation between governments.","incomprehensibility":"The quality of being impossible or very difficult to understand.","overintellectualization":"The act of using excessive abstract analysis instead of practical or emotional understanding.","uncharacteristically":"In a way that is not typical of someone or something.","indistinguishability":"The state of being impossible to tell apart.","telecommunications":"The transmission of information across distances using electronic systems.","disproportionateness":"The quality of being out of proportion in size, amount or importance.","deinstitutionalization":"The process of moving people or services away from institutional care or structures.","hyperresponsiveness":"An unusually strong response to a stimulus or signal.","magnetohydrodynamics":"The study of how electrically conducting fluids interact with magnetic fields.","psychopharmacology":"The study of how drugs affect the mind, mood and behavior.","neuropsychopharmacology":"The study of how drugs affect the nervous system, brain and behavior.","ophthalmoneurology":"The study of neurological conditions affecting vision and eye function.","immunohistochemistry":"A laboratory method using antibodies to detect specific substances in tissue samples.","spectrophotometrically":"By measuring how much light a substance absorbs or transmits at different wavelengths.","thermoelectromotive":"Relating to electrical voltage produced by a temperature difference.","electrophysiological":"Relating to electrical activity in living cells, tissues or organs.","electrocardiographic":"Relating to the recording of the heart's electrical activity.","anthropomorphization":"The act of giving human characteristics to animals, objects or other nonhuman things.","crystallographically":"In a way related to the structure or arrangement of crystals.","ultramicroscopically":"In a way involving objects or structures below ordinary microscopic visibility.","anticonstitutionalism":"Opposition to constitutional principles or constitutional government.","multidimensionality":"The quality of having multiple dimensions, aspects or variables.","disestablishmentarianism":"Support for ending a church's official legal status as a state church.","antidisestablishmentarianism":"Opposition to ending a church's official legal status as a state church.","supercalifragilisticexpialidocious":"A playful invented word used to describe something extraordinarily wonderful.","pneumonoultramicroscopicsilicovolcanoconiosis":"An unusually long coined term for a lung disease caused by inhaling very fine silica dust."});
+let storageAvailable=true;
+function load(){try{return JSON.parse(localStorage.getItem('cob-type-v1'))||{};}catch(e){storageAvailable=false;return {};}}
+const saved=load();
+let coins=Math.max(0,Number(saved.coins)||0),bests=Array.isArray(saved.bests)?saved.bests.map(x=>Math.max(0,Number(x)||0)):[0,0,0,0,0],level=0,voiceOn=saved.voice!==false,voiceId=(saved.voiceProfile===2||saved.voiceProfile===3)&&typeof saved.voiceId==='string'?saved.voiceId:'';
+const ROUND_DURATIONS=[60,80,120,140];
+let roundSeconds=ROUND_DURATIONS.includes(Number(saved.roundSeconds))?Number(saved.roundSeconds):60;
+const durationBests=Object.fromEntries(ROUND_DURATIONS.map(seconds=>[seconds,Array.from({length:5},(_,i)=>{
+ const stored=saved.durationBests?.[seconds]?.[i];
+ return Math.max(0,Number(stored===undefined&&seconds===60?bests[i]:stored)||0);
+})]));
+let gameMode=saved.gameMode==='bee'?'bee':'typing';
+let keySounds=saved.keySounds!==false,keySoundProfile=['thock','cream','click'].includes(saved.keySoundProfile)?saved.keySoundProfile:'thock',touchKeys=saved.touchKeys===undefined?!!(window.matchMedia&&window.matchMedia('(pointer: coarse)').matches):saved.touchKeys===true;
+let readDefinitions=saved.readDefinitions===true,narrationRate=Number.isFinite(Number(saved.narrationRate))?Math.max(.7,Math.min(1.15,Number(saved.narrationRate))):.95;
+
+const RANK_NAMES=['Newbie','Key Rookie','Letter Scout','Apprentice','Word Runner','Bronze Typist','Silver Typist','Gold Typist','Platinum Typist','Diamond Typist','Combo Hunter','Speed Runner','Word Warrior','Keyboard Knight','Elite Typist','Master Typist','Grandmaster','Apex Typist','Ultra Typist','Champion','Cyber Ace','Neon Blade','Velocity','Quantum Typist','Hyperdrive','Nova','Supernova','Galactic','Cosmic','Celestial','Titan','Immortal','Mythic','Legend','Eternal','Infinity','Ascendant','Omnityper','COB Overlord','COB GOD'];
+const RANK_XP=[0,50,125,250,400,600,850,1150,1500,2000,2600,3400,4300,5400,6600,8000,9600,11400,13500,16000,18800,22000,25500,29500,34000,39000,44500,50500,57000,64000,71000,79000,88000,98000,109000,121000,134000,148000,164000,180000];
+const RANK_COLORS=['#78e5c4','#71c6ff','#ffcb76','#a2a5ff','#f18ac9','#a589ff','#ff875f','#fbe873'];
+const RANKS=RANK_NAMES.map((name,i)=>({name,xp:RANK_XP[i],color:RANK_COLORS[Math.floor(i/5)]}));
+const OWNER_HASH='f280afe82d1e8795cb772c4ab75f215a3ff6762bed595721fe9105ed4ecb25a7';
+function safeXP(value){const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.floor(n)):0;}
+function rankIndex(xp){let i=RANKS.length-1;while(i>0&&xp<RANKS[i].xp)i--;return i;}
+let rankXP=saved.rankXP===undefined?safeXP(coins):safeXP(saved.rankXP);
+let earnedXP=saved.earnedXP===undefined?safeXP(coins):safeXP(saved.earnedXP);
+let ownerUnlocked=false,rankAlertTimer=null;
+function updateRank(notify=false,previous=rankIndex(rankXP)){
+ const i=rankIndex(rankXP),r=RANKS[i],next=RANKS[i+1];
+ $('rankStrip').style.setProperty('--rank',r.color);
+ $('rankNumber').textContent=String(i+1).padStart(2,'0');
+ $('rankName').textContent=r.name;
+ $('rankXP').textContent=rankXP.toLocaleString()+' XP · '+(i+1)+'/40';
+ const pct=next?Math.max(0,Math.min(100,(rankXP-r.xp)/(next.xp-r.xp)*100)):100;
+ $('rankProgress').style.width=pct+'%';
+ $('rankBar').setAttribute('aria-valuenow',String(Math.round(pct)));
+ $('rankMessage').textContent=next?(next.xp-rankXP).toLocaleString()+' XP until '+next.name:'MAX RANK ACHIEVED';
+ $('adminTag').hidden=rankXP===earnedXP&&!ownerUnlocked;$('adminTag').textContent=rankXP!==earnedXP?'ADMIN SET':'OWNER';
+ if(notify&&i>previous){$('rankAlert').textContent='RANK UP! '+r.name+' — '+(i+1)+'/40';$('rankAlert').hidden=false;clearTimeout(rankAlertTimer);rankAlertTimer=setTimeout(()=>$('rankAlert').hidden=true,3000);$('rankStrip').classList.remove('rank-up');void $('rankStrip').offsetWidth;$('rankStrip').classList.add('rank-up');}
+ if($('ranksDialog').open)renderRankList();
+}
+function grantXP(amount){const previous=rankIndex(rankXP);rankXP+=amount;earnedXP+=amount;updateRank(true,previous);}
+function renderRankList(){
+ const idx=rankIndex(rankXP),rows=RANKS.map((r,i)=>{
+ const row=document.createElement('div');row.className='rank-row '+(i===idx?'current-rank':i>idx?'locked':'');row.style.setProperty('--r',r.color);
+ const num=document.createElement('span');num.className='rank-number';num.textContent=String(i+1).padStart(2,'0');
+ const description=document.createElement('div'),name=document.createElement('div'),state=document.createElement('div');name.className='rank-row-name';name.textContent=r.name;state.className='rank-row-label';state.textContent=i===idx?'CURRENT RANK':i<idx?'UNLOCKED':'LOCKED';description.append(name,state);
+ const xp=document.createElement('span');xp.className='rank-threshold';xp.textContent=r.xp.toLocaleString()+' XP';row.append(num,description,xp);return row;
+ });$('rankList').replaceChildren(...rows);
+}
+function refreshOwnerPanel(){
+ $('adminLogin').hidden=ownerUnlocked;$('adminControls').hidden=!ownerUnlocked;$('adminMessage').textContent='';
+ $('rankSelect').value=String(rankIndex(rankXP));updateRank();
+}
+async function verifyOwnerKey(value){
+ if(!window.crypto||!window.crypto.subtle)return null;
+ const bytes=await window.crypto.subtle.digest('SHA-256',new TextEncoder().encode(value.trim().toUpperCase()));
+ const hash=Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('');
+ return hash===OWNER_HASH;
+}
+function initializeRanks(){
+ $('showRanks').onclick=()=>{if(running)return;renderRankList();$('ranksDialog').showModal();};
+ $('closeRanks').onclick=()=>$('ranksDialog').close();
+ $('showAdmin').onclick=()=>{if(running)return;refreshOwnerPanel();$('adminDialog').showModal();};
+ $('closeAdmin').onclick=()=>$('adminDialog').close();
+ $('rankSelect').replaceChildren(...RANKS.map((r,i)=>new Option((i+1)+' · '+r.name,String(i))));
+ $('adminLogin').onsubmit=async event=>{event.preventDefault();const input=$('adminKey'),button=$('adminUnlock'),value=input.value;button.disabled=true;try{const valid=await verifyOwnerKey(value);input.value='';if(valid===null){$('adminMessage').textContent='Open the game through your HTTPS GitHub Pages link to use the owner panel.';}else if(valid){ownerUnlocked=true;refreshOwnerPanel();$('adminMessage').textContent='Owner panel unlocked.';}else{$('adminMessage').textContent='Incorrect owner key.';}}catch(e){$('adminMessage').textContent='Key verification unavailable in this browser.';}finally{button.disabled=false;}};
+ $('adminControls').onsubmit=event=>{event.preventDefault();if(!ownerUnlocked)return;const selected=Number($('rankSelect').value);if(!Number.isInteger(selected)||!RANKS[selected])return;rankXP=RANKS[selected].xp;persist();updateRank();$('adminMessage').textContent='Rank set to '+RANKS[selected].name+'.';};
+ $('restoreRank').onclick=()=>{if(!ownerUnlocked)return;rankXP=earnedXP;persist();refreshOwnerPanel();$('adminMessage').textContent='Restored your naturally earned rank.';};
+ $('lockAdmin').onclick=()=>{ownerUnlocked=false;refreshOwnerPanel();$('adminKey').value='';$('adminMessage').textContent='Owner panel locked.';};
+ $('adminDialog').addEventListener('close',()=>{$('adminKey').value='';ownerUnlocked=false;updateRank();});
+ updateRank();
+}
+
+let current='',queue=[],bag=[],running=false,deadline=0,timer=null,roundCoins=0,wordsDone=0,correctChars=0,attempts=0,mistakes=0,streak=0,wordMistake=false,lastInput='';
+const canSpeak='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+function persist(){try{localStorage.setItem('cob-type-v1',JSON.stringify({coins,bests,voice:voiceOn,voiceId,voiceProfile:3,readDefinitions,narrationRate,gameMode,roundSeconds,durationBests,keySounds,keySoundProfile,touchKeys,rankXP,earnedXP}));}catch(e){storageAvailable=false;}if(!storageAvailable)document.querySelector('.foot span').textContent='60–140-second rounds • Saving unavailable in this browser';}
+
+const KEY_ROWS=['qwertyuiop','asdfghjkl','zxcvbnm'];
+const keyElements=new Map(),keyTimers=new Map();
+let keyAudioContext=null,keyNoise=null,keyNoteTimer=null;
+const AudioConstructor=window.AudioContext||window.webkitAudioContext;
+function primeKeyAudio(){
+ if(!keySounds||!AudioConstructor)return null;
+ try{
+  if(!keyAudioContext){
+   keyAudioContext=new AudioConstructor();
+   const size=Math.floor(keyAudioContext.sampleRate*.09);
+   keyNoise=keyAudioContext.createBuffer(1,size,keyAudioContext.sampleRate);
+   const samples=keyNoise.getChannelData(0);
+   for(let i=0;i<size;i++)samples[i]=(Math.random()*2-1)*Math.exp(-4*i/size);
+  }
+  if(keyAudioContext.state==='suspended')keyAudioContext.resume().catch(()=>{});
+  return keyAudioContext;
+ }catch(e){return null;}
+}
+const KEY_PROFILES={
+ thock:{body:175,bodyEnd:64,band:820,click:3300,tail:.055,level:.24,bright:.065},
+ cream:{body:260,bodyEnd:105,band:1400,click:4800,tail:.040,level:.18,bright:.055},
+ click:{body:315,bodyEnd:140,band:2200,click:6500,tail:.031,level:.145,bright:.12}
+};
+function keyTone(ctx,time,frequency,endFrequency,duration,volume,type='sine'){
+ const oscillator=ctx.createOscillator(),gain=ctx.createGain();
+ oscillator.type=type;oscillator.frequency.setValueAtTime(frequency,time);oscillator.frequency.exponentialRampToValueAtTime(Math.max(20,endFrequency),time+duration);
+ gain.gain.setValueAtTime(.0001,time);gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),time+.0025);gain.gain.exponentialRampToValueAtTime(.0001,time+duration);
+ oscillator.connect(gain);gain.connect(ctx.destination);oscillator.start(time);oscillator.stop(time+duration+.005);
+}
+function keyNoiseTap(ctx,time,frequency,q,duration,volume){
+ if(!keyNoise)return;
+ const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+ source.buffer=keyNoise;filter.type='bandpass';filter.frequency.value=frequency;filter.Q.value=q;source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+ gain.gain.setValueAtTime(.0001,time);gain.gain.linearRampToValueAtTime(volume,time+.001);gain.gain.exponentialRampToValueAtTime(.0001,time+duration);
+ source.start(time);source.stop(time+duration+.004);
+}
+function playKeySound(kind){
+ const ctx=primeKeyAudio();if(!ctx)return;
+ try{
+  const p=KEY_PROFILES[keySoundProfile],t=ctx.currentTime+.004,r=.90+Math.random()*.20,wrong=kind==='miss',erase=kind==='erase';
+  // Three layers: plastic strike, resonant switch body and a brief release click.
+  keyNoiseTap(ctx,t,p.click*r,1.3,.012,p.bright);
+  keyNoiseTap(ctx,t,p.band*r,.9,p.tail,p.level*(wrong?.65:1));
+  keyTone(ctx,t,p.body*r*(wrong?.70:1),p.bodyEnd,p.tail*.8,p.level*.6,'triangle');
+  keyNoiseTap(ctx,t+.023,p.click*.62*r,1,.014,p.bright*.32);
+  if(wrong)keyTone(ctx,t+.003,125,76,.085,.085,'sine');
+  if(erase)keyTone(ctx,t,210,120,.045,.05,'triangle');
+ }catch(e){}
+}
+function playWordSound(){
+ const ctx=primeKeyAudio();if(!ctx)return;
+ try{const t=ctx.currentTime+.015;keyNoiseTap(ctx,t,2800,1.3,.027,.09);keyTone(ctx,t,850,1180,.105,.105,'sine');keyTone(ctx,t+.022,1700,1540,.105,.038,'sine');}catch(e){}
+}
+function keyboardNote(text){
+ $('keyboardNote').textContent=text;clearTimeout(keyNoteTimer);keyNoteTimer=setTimeout(()=>$('keyboardNote').textContent='',950);
+}
+function keyboardFeedback(key,kind){
+ const el=keyElements.get(key.toLowerCase());
+ if(el){clearTimeout(keyTimers.get(key));el.classList.remove('hit','miss','erase','pressed');void el.offsetWidth;el.classList.add(kind);keyTimers.set(key,setTimeout(()=>el.classList.remove(kind),125));}
+ playKeySound(kind);
+}
+function completeKeyboardWord(){
+ $('keyboardPanel').classList.remove('keyboard-word-pop');void $('keyboardPanel').offsetWidth;$('keyboardPanel').classList.add('keyboard-word-pop');
+ keyboardNote('+'+current.length+' COINS');playWordSound();
+}
+function highlightNextKey(){
+ if(!keyElements.size)return;
+ const value=$('typing').value.toLowerCase(),expected=current.startsWith(value)?current[value.length]:'backspace';
+ for(const [key,button] of keyElements)button.classList.toggle('next-key',running&&gameMode!=='bee'&&key===expected);
+}
+function focusTyping(){
+ if(touchKeys){$('typing').blur();}else if(running){$('typing').focus();}
+}
+function updateKeyboardControls(){
+ $('keyProfile').value=keySoundProfile;$('keySoundToggle').classList.toggle('active',keySounds);$('keySoundToggle').setAttribute('aria-pressed',String(keySounds));$('keySoundToggle').textContent=keySounds?'🔊 Sound':'🔇 Muted';
+ $('touchKeyboard').classList.toggle('active',touchKeys);$('touchKeyboard').setAttribute('aria-pressed',String(touchKeys));
+ $('typing').setAttribute('inputmode',touchKeys?'none':'text');
+ $('keyboardHint').textContent=touchKeys?'Tap keys, or turn Touch keys off for your device keyboard.':'Use your keyboard or tap the keys.';
+ for(const button of keyElements.values())button.disabled=!running;
+ highlightNextKey();
+}
+function virtualKey(key){
+ if(!running)return;
+ primeKeyAudio();const input=$('typing');
+ if(key==='backspace'){if(input.value.length)input.value=input.value.slice(0,-1);else return;}
+ else input.value+=key;
+ input.dispatchEvent(new Event('input',{bubbles:true}));
+ focusTyping();
+}
+function initKeyboard(){
+ const root=$('keyboardKeys');root.replaceChildren();
+ KEY_ROWS.forEach((letters,rowIndex)=>{
+ const row=document.createElement('div');row.className='keyboard-row';
+ for(const key of [...letters,...(rowIndex===2?['backspace']:[])]){
+  const b=document.createElement('button');b.type='button';b.className='keyboard-key'+(key==='backspace'?' backspace':'');b.textContent=key==='backspace'?'⌫':key.toUpperCase();b.setAttribute('aria-label',key==='backspace'?'Backspace':key.toUpperCase());b.addEventListener('pointerdown',e=>{e.preventDefault();});b.addEventListener('click',()=>virtualKey(key));row.append(b);keyElements.set(key,b);
+ }
+ root.append(row);
+ });
+ $('keySoundToggle').onclick=()=>{keySounds=!keySounds;updateKeyboardControls();persist();if(keySounds)playKeySound('hit');};
+ $('keyProfile').onchange=e=>{keySoundProfile=e.target.value;persist();if(keySounds)playKeySound('hit');};
+ $('touchKeyboard').onclick=()=>{touchKeys=!touchKeys;updateKeyboardControls();persist();focusTyping();};
+ updateKeyboardControls();
+}
+
+function setBeeFeedback(text,type=''){
+ $('beeFeedback').textContent=text;$('beeFeedback').className='bee-feedback'+(type?' '+type:'');
+}
+function updateDuration(){
+ const buttons=$('durationPicker').querySelectorAll('[data-seconds]');
+ for(const button of buttons){
+ const active=Number(button.dataset.seconds)===roundSeconds;
+ button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));button.disabled=running;
+ }
+}
+function chooseDuration(seconds){
+ if(running||!ROUND_DURATIONS.includes(seconds))return;
+ roundSeconds=seconds;updateDuration();chooseLevel(level);persist();
+}
+function initDuration(){
+ for(const button of $('durationPicker').querySelectorAll('[data-seconds]'))button.onclick=()=>chooseDuration(Number(button.dataset.seconds));
+ updateDuration();
+}
+function updateMode(){
+ const bee=gameMode==='bee';
+ updateDuration();
+ $('game').classList.toggle('bee-mode',bee);
+ $('modeTyping').classList.toggle('active',!bee);$('modeBee').classList.toggle('active',bee);
+ $('modeTyping').setAttribute('aria-pressed',String(!bee));$('modeBee').setAttribute('aria-pressed',String(bee));
+ $('modeTyping').disabled=$('modeBee').disabled=running;
+ $('beeSubmit').disabled=!running||!bee;
+ $('typing').placeholder=bee?'Spell the word…':'Type the word here…';
+ $('typing').setAttribute('enterkeyhint',bee?'go':'done');
+ $('status').textContent=running?(bee?'🐝 Spelling bee in progress':'Round in progress'):(bee?'Ready to spell?':'Ready to type?');
+ highlightNextKey();
+}
+function chooseMode(mode){
+ if(running)return;
+ gameMode=mode==='bee'?'bee':'typing';updateMode();
+ chooseLevel(level);persist();
+}
+function initMode(){
+ $('modeTyping').onclick=()=>chooseMode('typing');$('modeBee').onclick=()=>chooseMode('bee');
+ $('beeSubmit').onclick=submitSpelling;updateMode();
+}
+function spellingDistance(a,b){
+ let prev=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){
+  const row=[i];for(let j=1;j<=b.length;j++)row[j]=Math.min(prev[j]+1,row[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+  prev=row;
+ }
+ return prev[b.length];
+}
+function awardWord(){
+ const letters=current.length;
+ completeKeyboardWord();coins+=letters;grantXP(letters);roundCoins+=letters;correctChars+=letters;wordsDone++;
+ streak=wordMistake?0:streak+1;persist();$('wallet').classList.remove('coin-pop');void $('wallet').offsetWidth;$('wallet').classList.add('coin-pop');
+ nextWord(true);updateStats();return letters;
+}
+function submitSpelling(){
+ if(!running||gameMode!=='bee')return;
+ if(performance.now()>=deadline){endRound();return;}
+ const answer=$('typing').value.toLowerCase().trim().replace(/\s/g,'');
+ if(!answer){setBeeFeedback('Type your spelling before submitting.','bad');focusTyping();return;}
+ const required=current,answerCorrect=answer===required;
+ attempts+=Math.max(answer.length,required.length);
+ if(answerCorrect){
+  const letters=awardWord();setBeeFeedback('Correct! +'+letters+' coins and XP.','good');
+ }else{
+  mistakes+=spellingDistance(answer,required);wordMistake=true;streak=0;
+  setBeeFeedback('Not quite! Listen again and try another spelling.','bad');playKeySound('miss');keyboardNote('TRY AGAIN');
+  $('typing').value='';lastInput='';renderWord();highlightNextKey();updateStats();
+ }
+ focusTyping();
+}
+function renderLevels(){ $('levels').innerHTML='';LEVELS.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.className='level'+(level===i?' active':'');b.style.setProperty('--level',l.color);b.disabled=running;b.setAttribute('aria-pressed',String(level===i));b.innerHTML='<span class="level-mark">'+Array.from({length:5},(_,j)=>'<i class="'+(j<=i?'on':'')+'" style="height:'+(7+j*3)+'px"></i>').join('')+'</span><span><div class="level-name">'+l.name+'</div><div class="level-detail">'+l.detail+'</div></span><span class="level-best">'+(durationBests[roundSeconds][i]||0)+' <br>'+roundSeconds+'s best</span>';b.onclick=()=>chooseLevel(i);$('levels').append(b);});}
+function chooseLevel(i){if(running)return;level=i;queue=[];bag=[];roundCoins=wordsDone=correctChars=attempts=mistakes=streak=0;$('game').classList.remove('finished');$('start').textContent='Start round';updateMode();setBeeFeedback('Listen to the word and type your answer.');$('typing').value='';$('typing').disabled=true;$('skip').disabled=true;$('time').textContent=roundSeconds+'s';$('timeFill').style.width='100%';$('timeFill').classList.remove('low');if(canSpeak)speechSynthesis.cancel();renderLevels();nextWord(false);updateStats();}
+function shuffled(a){a=[...new Set(a)];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function draw(){if(!bag.length)bag=shuffled(LEVELS[level].words);if(bag.length>1&&(bag[bag.length-1]===current||bag[bag.length-1]===queue[queue.length-1]))[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]];return bag.pop();}
+function nextWord(read=true){while(queue.length<3)queue.push(draw());current=queue.shift();queue.push(draw());wordMistake=false;lastInput='';$('typing').value='';renderWord();renderDefinition();highlightNextKey();
+ if(gameMode==='bee'){
+  $('rewardText').textContent='1 coin + 1 XP per correct letter';
+  const hint=document.createElement('span');hint.className='next-word';hint.textContent='Next word is hidden';$('next').replaceChildren(hint);
+ }else{
+  $('rewardText').textContent='+'+current.length+' coins for this word';$('next').replaceChildren(...queue.map(w=>{let s=document.createElement('span');s.className='next-word';s.textContent=w;return s;}));
+ }
+ if(read&&voiceOn)speakCurrent();
+}
+function renderWord(){
+ const box=$('word'),bee=gameMode==='bee';
+ box.classList.toggle('bee-word',bee);
+ if(bee){
+  box.classList.remove('long');box.setAttribute('aria-label','Hidden spelling bee word. Use the listen button or definition.');
+  const icon=document.createElement('span');icon.className='bee-icon';icon.textContent='🔊';icon.setAttribute('aria-hidden','true');
+  const label=document.createElement('span');label.textContent='Listen & spell';box.replaceChildren(icon,label);return;
+ }
+ const value=$('typing').value.toLowerCase();box.classList.toggle('long',current.length>12);box.setAttribute('aria-label','Current word: '+current);box.replaceChildren(...Array.from(current,(c,i)=>{const span=document.createElement('span');span.className='letter'+(i<value.length?(value[i]===c?' good':' bad'):(i===value.length?' current':''));span.textContent=c;return span;}));
+}
+function renderDefinition(){let definition=DEFINITIONS[current]||'Definition unavailable.';if(gameMode==='bee'&&current)definition=definition.replace(new RegExp('\\b'+current+'\\b','gi'),'this word');$('definitionText').textContent=definition;}
+function speakCurrent(){
+ if(!current)return;
+ speak(readDefinitions?current+'. '+(DEFINITIONS[current]||''):current);
+}
+// Prefer the device's highest-quality English speech voices. Native speech engines are not gender-tagged,
+// so recognizable voice names are used as a heuristic for the automatic male and female presets.
+const MALE_NAMES=/\b(male|alex|daniel|aaron|arthur|fred|tom|ralph|nathan|evan|oliver|gordon|rishi|lee|liam|james|george|ryan|guy|davis|tony|jason|andrew|brian|christopher|eric|roger|steffan|thomas|matthew|mark|david|richard|mike|brandon|michael|edward|luke|josh|jack|william|harry|oscar|hugh|noah|samuel|benjamin|charlie|logan|louis|dylan|harvey|prabhat|sunny|adrian|albert|reed|finn|joey|russell|joel|junior)\b/i;
+const FEMALE_CUE=/\b(female|samantha|karen|moira|tessa|veena|fiona|victoria|allison|susan|zira|aria|jenny|emma|sara|ava|michelle|natasha|libby|maisie|sonia|helen|hazel|catherine|joanna|kendra|salli|amy|nicole|serena|nicky|jessica|sasha|linda|martha|ariel|jane|julia|rachel|olivia|elizabeth|leah|mary|jasmine|ava)\b/i;
+function voiceDescriptor(v){return (v.name||'')+' '+(v.voiceURI||'');}
+function isLikelyMale(v){return !FEMALE_CUE.test(voiceDescriptor(v))&&MALE_NAMES.test(voiceDescriptor(v));}
+function isLikelyFemale(v){return FEMALE_CUE.test(voiceDescriptor(v))&&!/\bmale\b/i.test(voiceDescriptor(v));}
+function qualityScore(v){
+ const name=voiceDescriptor(v);let score=0;
+ if(/natural|neural/i.test(name))score+=180;
+ if(/premium|enhanced/i.test(name))score+=145;
+ if(/online/i.test(name))score+=100;
+ if(/google.*english/i.test(name))score+=55;
+ if(/\balex\b/i.test(name))score+=38;
+ if(v.localService===false)score+=12;
+ if(/^en[-_]US$/i.test(v.lang))score+=8;
+ else if(/^en[-_]GB$/i.test(v.lang))score+=5;
+ if(/\bfred\b|\bralph\b|espeak|compact|robot/i.test(name))score-=100;
+ return score;
+}
+function englishVoices(){return canSpeak?speechSynthesis.getVoices().filter(v=>/^en(?:[-_]|$)/i.test(v.lang)):[];}
+function qualityRank(voices){return [...voices].sort((a,b)=>qualityScore(b)-qualityScore(a)||a.name.localeCompare(b.name));}
+function recommendedVoice(voices=englishVoices(),preset=voiceId){
+ const ranked=qualityRank(voices);
+ if(preset==='@natural')return ranked[0]||null;
+ return ranked.find(preset==='@female'?isLikelyFemale:isLikelyMale)||null;
+}
+function currentVoice(){
+ const voices=englishVoices(),chosen=voices.find(v=>v.voiceURI===voiceId);
+ if(chosen)return {voice:chosen,mode:'manual'};
+ const preferred=recommendedVoice(voices);
+ if(preferred)return {voice:preferred,mode:voiceId==='@female'?'female':voiceId==='@natural'?'natural':'male'};
+ return {voice:qualityRank(voices)[0]||null,mode:'fallback'};
+}
+function voiceStatus(){
+ if(!canSpeak){$('voiceHint').textContent='This browser does not support word narration.';return;}
+ const choice=currentVoice(),v=choice.voice;
+ if(!v){$('voiceHint').textContent='No voices loaded yet. Tap Preview voice, or open the game in Safari or Chrome.';return;}
+ const premium=/natural|neural|enhanced|premium/i.test(voiceDescriptor(v));
+ if(choice.mode==='fallback')$('voiceHint').textContent='Preferred voice not found. Using '+v.name+' at its natural pitch. More voices may be available in your device’s speech settings.';
+ else $('voiceHint').textContent=(premium?'Enhanced / natural voice: ':'Narrator: ')+v.name+'.';
+}
+function getVoices(){
+ if(!canSpeak)return;
+ const voices=qualityRank(englishVoices()),select=$('voiceSelect');
+ const options=[['','Natural male (auto)'],['@female','Natural female (auto)'],['@natural','Highest-quality voice (auto)']];
+ select.replaceChildren(...options.map(([value,label])=>{const v=recommendedVoice(voices,value);return new Option(v?label+' — '+v.name:label,value);}));
+ voices.forEach(v=>select.add(new Option((/natural|neural|premium|enhanced/i.test(voiceDescriptor(v))?'★ ':'')+v.name+' ('+v.lang+')',v.voiceURI)));
+ select.value=options.some(x=>x[0]===voiceId)||voices.some(v=>v.voiceURI===voiceId)?voiceId:'';
+ voiceStatus();
+}
+function speak(text=current){
+ if(!canSpeak||!text)return;
+ try{
+  speechSynthesis.cancel();
+  const phrase=String(text).trim(), u=new SpeechSynthesisUtterance(/[.!?]$/.test(phrase)?phrase:phrase+'.'), choice=currentVoice();
+  if(choice.voice){u.voice=choice.voice;u.lang=choice.voice.lang;}else{u.lang='en-US';}
+  // Do not pitch-shift a voice to imitate another gender; let the engine use its natural timbre.
+  u.pitch=1;u.rate=Math.max(.7,narrationRate*(level===4&&text===current?.90:1));u.volume=1;
+  u.onend=voiceStatus;
+  u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))$('voiceHint').textContent='Speech unavailable. Try Preview voice or select another narrator.';};
+  speechSynthesis.speak(u);
+ }catch(e){$('voiceHint').textContent='Speech unavailable in this browser.';}
+}
+function updateVoice(){
+ $('voiceToggle').classList.toggle('on',voiceOn);$('voiceToggle').setAttribute('aria-checked',String(voiceOn));
+ $('autoDefinition').classList.toggle('on',readDefinitions);$('autoDefinition').setAttribute('aria-checked',String(readDefinitions));
+ $('narrationRate').value=String(narrationRate);$('rateValue').textContent=narrationRate.toFixed(2)+'×';
+ for(const id of ['voiceToggle','voiceSelect','hear','previewVoice','narrationRate','autoDefinition','hearDefinition'])$(id).disabled=!canSpeak;
+ if(!canSpeak)voiceOn=false;
+ voiceStatus();
+}
+function updateStats(){let elapsed=running?Math.max(1,Math.min(roundSeconds,(roundSeconds*1000-(deadline-performance.now()))/1000)):roundSeconds;if(!running&&wordsDone===0&&attempts===0)elapsed=roundSeconds;$('wpm').textContent=Math.round(correctChars/5/(elapsed/60));$('accuracy').textContent=(attempts?Math.round((attempts-mistakes)/attempts*100):100)+'%';$('earned').textContent='+'+roundCoins.toLocaleString();$('streak').textContent=streak;$('balance').textContent=coins.toLocaleString();}
+function tick(){if(!running)return;const remaining=Math.max(0,deadline-performance.now());$('time').textContent=Math.ceil(remaining/1000)+'s';$('timeFill').style.width=remaining/(roundSeconds*10)+'%';$('timeFill').classList.toggle('low',remaining<10000);if(remaining===0)endRound();else updateStats();}
+function startRound(){if(running)return;queue=[];bag=[];roundCoins=wordsDone=correctChars=attempts=mistakes=streak=0;running=true;primeKeyAudio();updateKeyboardControls();updateMode();setBeeFeedback('Listen to the word and submit your spelling.');$('showRanks').disabled=$('showAdmin').disabled=$('showLeaderboard').disabled=true;deadline=performance.now()+roundSeconds*1000;$('game').classList.remove('finished');$('status').innerHTML='<span class="live-dot"></span> '+(gameMode==='bee'?'Spelling bee in progress':'Round in progress');$('typing').disabled=false;$('skip').disabled=false;$('start').textContent='End round';$('start').classList.add('secondary');focusTyping();nextWord(true);renderLevels();updateStats();tick();clearInterval(timer);timer=setInterval(tick,100);}
+function endRound(){if(!running)return;const elapsed=Math.max(1,Math.min(roundSeconds,(roundSeconds*1000-(deadline-performance.now()))/1000));running=false;updateKeyboardControls();updateMode();$('showRanks').disabled=$('showAdmin').disabled=$('showLeaderboard').disabled=false;clearInterval(timer);if(canSpeak)speechSynthesis.cancel();$('typing').disabled=true;$('skip').disabled=true;$('start').textContent='Play again';$('start').classList.remove('secondary');$('game').classList.add('finished');$('completion').querySelector('h2').textContent=performance.now()>=deadline?'Time’s up!':'Round complete!';$('status').textContent=roundCoins>(durationBests[roundSeconds][level]||0)?'NEW '+roundSeconds+'s PERSONAL BEST!':'Round complete';durationBests[roundSeconds][level]=Math.max(durationBests[roundSeconds][level]||0,roundCoins);bests[level]=Math.max(bests[level]||0,roundCoins);persist();renderLevels();updateStats();$('wpm').textContent=Math.round(correctChars/5/(elapsed/60));$('finalCoins').textContent='+'+roundCoins.toLocaleString()+' COB';$('finalSummary').textContent=wordsDone+' word'+(wordsDone===1?'':'s')+' completed • '+$('accuracy').textContent+' accuracy • '+roundSeconds+'s round';queueBoardSync();}
+$('typing').addEventListener('input',()=>{
+ if(!running)return;if(performance.now()>=deadline){endRound();return;}
+ const raw=$('typing').value,value=raw.toLowerCase().replace(/\s/g,'');if(value!==raw)$('typing').value=value;
+ let common=0;while(common<lastInput.length&&common<value.length&&lastInput[common]===value[common])common++;
+ if(value.length<lastInput.length)keyboardFeedback('backspace','erase');
+ if(gameMode==='bee'){
+  for(let i=common;i<value.length;i++)keyboardFeedback(value[i],'pressed');
+  lastInput=value;highlightNextKey();return;
+ }
+ for(let i=common;i<value.length;i++){attempts++;const correct=value[i]===current[i];keyboardFeedback(value[i],correct?'hit':'miss');if(!correct){mistakes++;wordMistake=true;}}
+ lastInput=value;renderWord();highlightNextKey();if(value===current)awardWord();else updateStats();
+});
+document.addEventListener('keydown',e=>{
+ if(!running||!touchKeys||e.ctrlKey||e.metaKey||e.altKey||e.target===$('typing')||['SELECT','INPUT','TEXTAREA'].includes(e.target?.tagName))return;
+ if(e.key==='Enter'&&gameMode==='bee'){e.preventDefault();submitSpelling();return;}
+ if(/^[a-z]$/i.test(e.key)||e.key==='Backspace'){e.preventDefault();virtualKey(e.key==='Backspace'?'backspace':e.key.toLowerCase());}
+});
+$('typing').addEventListener('paste',e=>e.preventDefault());$('typing').addEventListener('drop',e=>e.preventDefault());$('typing').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(gameMode==='bee')submitSpelling();}});
+$('start').onclick=()=>running?endRound():startRound();
+$('skip').onclick=()=>{if(!running)return;if(performance.now()>=deadline){endRound();return;}streak=0;const skipped=current;nextWord(true);if(gameMode==='bee')setBeeFeedback('Skipped word: '+skipped,'skip');focusTyping();updateStats();};
+$('hear').onclick=()=>{speak();if(running)focusTyping();};
+$('voiceToggle').onclick=()=>{voiceOn=!voiceOn;updateVoice();persist();if(voiceOn)speakCurrent();else if(canSpeak)speechSynthesis.cancel();};
+$('voiceSelect').onchange=e=>{voiceId=e.target.value;persist();voiceStatus();if(voiceOn)speakCurrent();};
+$('previewVoice').onclick=()=>{speak(running?current:'Hey there! Welcome to COB Type. Let’s learn a new word and have some fun.');if(running)focusTyping();};
+$('hearDefinition').onclick=()=>{speak(DEFINITIONS[current]);if(running)focusTyping();};
+$('autoDefinition').onclick=()=>{readDefinitions=!readDefinitions;updateVoice();persist();if(voiceOn&&readDefinitions)speakCurrent();};
+$('narrationRate').oninput=e=>{narrationRate=Math.max(.7,Math.min(1.15,Number(e.target.value)));$('rateValue').textContent=narrationRate.toFixed(2)+'×';persist();};
+
+
+// Shared leaderboard. The host connects a Supabase project once, then shares an invitation link.
+// No secret/service-role key belongs in this browser app.
+const BOARD_STORAGE='cob-type-board-v1';
+let boardState={},boardRows=[],boardClient=null,boardClientId='',boardUserId='',boardBusy=false,boardRefreshTimer=null,boardOnline=false,boardTask=Promise.resolve(),boardPendingSubmit=false;
+try{boardState=JSON.parse(localStorage.getItem(BOARD_STORAGE))||{};}catch(e){}
+function safeNickname(value){return String(value||'').trim().replace(/\s+/g,' ').slice(0,20);}
+function publicKey(key){
+ if(/^sb_publishable_[A-Za-z0-9_-]{10,}$/.test(key))return true;
+ try{const parts=key.split('.');if(parts.length!==3)return false;const payload=JSON.parse(atob(parts[1].replace(/-/g,'+').replace(/_/g,'/')));return payload.role==='anon';}catch(e){return false;}
+}
+function configFrom(url,key){
+ try{const u=new URL(String(url).trim()),k=String(key).trim();if(u.protocol!=='https:'||!/^([a-z0-9-]+)\.supabase\.co$/i.test(u.hostname)||u.username||u.password||u.port||u.search||u.hash||u.pathname!=='/'||!publicKey(k))return null;return {url:u.origin,key:k};}catch(e){return null;}
+}
+function saveBoard(){try{localStorage.setItem(BOARD_STORAGE,JSON.stringify(boardState));}catch(e){}}
+function currentBoardConfig(){return boardState.config&&configFrom(boardState.config.url,boardState.config.key);}
+function boardMessage(text,error=false){$('leaderMessage').textContent=text;$('leaderMessage').classList.toggle('error',error);}
+function boardStatus(text,live=false){boardOnline=live;$('leaderStatus').textContent=text;$('leaderStatus').classList.toggle('live',live);$('leaderRefresh').disabled=!live||boardBusy;}
+function ownBoardRow(){return {player_id:boardUserId||'local',nickname:boardState.nickname||'You',earned_xp:safeXP(earnedXP),best_round:Math.max(0,...bests.map(safeXP))};}
+function renderBoard(){
+ const self=ownBoardRow(),rows=boardOnline?[...boardRows]:[self];
+ rows.sort((a,b)=>Number(b.earned_xp)-Number(a.earned_xp)||Number(b.best_round)-Number(a.best_round)||String(a.nickname).localeCompare(String(b.nickname)));
+ const ownId=boardUserId||'local';
+ $('leaderRows').replaceChildren(...rows.map((entry,i)=>{
+ const row=document.createElement('div');row.className='leader-row'+(i===0&&boardOnline?' gold':'')+(entry.player_id===ownId?' own':'');
+ const place=document.createElement('div');place.className='leader-place';place.textContent=boardOnline&&i===0?'♛':boardOnline?String(i+1):'—';
+ const profile=document.createElement('div'),name=document.createElement('div'),rank=document.createElement('div');name.className='leader-player';name.textContent=safeNickname(entry.nickname)||'Player';
+ if(entry.player_id===ownId){const tag=document.createElement('span');tag.className='leader-tag';tag.textContent='YOU';name.append(tag);}
+ const xp=safeXP(entry.earned_xp),r=RANKS[rankIndex(xp)];rank.className='leader-rank';rank.textContent=r.name;rank.style.color=r.color;profile.append(name,rank);
+ const xpLabel=document.createElement('div');xpLabel.className='leader-xp';xpLabel.textContent=xp.toLocaleString();
+ const best=document.createElement('div');best.className='leader-best';best.textContent=safeXP(entry.best_round).toLocaleString();
+ row.append(place,profile,xpLabel,best);return row;
+ }));
+ $('leaderEmpty').textContent=boardOnline?(rows.length>1?'Showing the top '+rows.length+' players. Rankings refresh automatically while open.':'You’re the first player! Invite your friends to join.'):currentBoardConfig()?'Enter your nickname and tap Join & sync to connect.':'Connect your shared online board to see friends’ scores. The row above is only your local score.';
+ if(boardOnline&&rows.length&&!rows.some(r=>r.player_id===ownId))$('leaderEmpty').textContent='Showing the top '+rows.length+' players. Your score has synced but is outside the top '+rows.length+'.';
+ $('leaderInvite').hidden=!boardOnline;
+}
+function prepareConnection(cfg){
+ if(!cfg)return;
+ const old=currentBoardConfig();
+ if(!old||old.url!==cfg.url||old.key!==cfg.key){
+  if(boardClient){try{boardClient.auth.stopAutoRefresh();}catch(e){}}
+  boardClient=null;boardClientId='';boardUserId='';boardRows=[];boardState.joined=false;
+ }
+ boardState.config=cfg;saveBoard();$('leaderProject').value=cfg.url;$('leaderApiKey').value=cfg.key;
+ boardStatus('Ready to connect');renderBoard();$('leaderSetup').open=false;
+}
+function inviteLink(){
+ const cfg=currentBoardConfig();if(!cfg)return '';
+ const data=btoa(JSON.stringify(cfg)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ const url=new URL(location.href);url.search='';url.hash='cobboard='+data;return url.href;
+}
+function readInvite(){
+ if(!location.hash.startsWith('#cobboard='))return null;
+ try{const encoded=location.hash.slice(10);if(encoded.length>3000||!/^[-_A-Za-z0-9]+$/.test(encoded))return null;const obj=JSON.parse(atob(encoded.replace(/-/g,'+').replace(/_/g,'/')));return configFrom(obj.url,obj.key);}catch(e){return null;}
+}
+async function getBoardClient(){
+ const cfg=currentBoardConfig();if(!cfg)throw Error('Connect a Supabase project first.');
+ if(boardClient&&boardClientId===cfg.url+'|'+cfg.key)return boardClient;
+ // SDK is loaded only when joining an online board.
+ const sdk=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+ boardClient=sdk.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'cob-type-auth-'+new URL(cfg.url).hostname}});
+ boardClientId=cfg.url+'|'+cfg.key;return boardClient;
+}
+async function boardSession(){
+ const client=await getBoardClient();
+ const {data,error}=await client.auth.getSession();if(error)throw error;
+ let session=data.session;
+ if(!session){const result=await client.auth.signInAnonymously();if(result.error)throw result.error;session=result.data.session;}
+ if(!session||!session.user)throw Error('Could not create a player session.');
+ boardUserId=session.user.id;return client;
+}
+async function syncLeaderboard({quiet=false,submit=true}={}){
+ if(!currentBoardConfig()||!boardState.nickname)return false;
+ if(boardBusy){if(submit)boardPendingSubmit=true;return false;}
+ boardBusy=true;$('leaderJoin').disabled=true;$('leaderRefresh').disabled=true;
+ if(!quiet)boardMessage('Connecting to the shared board…');
+ try{
+ const client=await boardSession();
+ if(submit){
+ const self=ownBoardRow();
+ const {error}=await client.from('cob_type_scores').upsert({player_id:boardUserId,nickname:boardState.nickname,earned_xp:Math.min(1000000000,self.earned_xp),best_round:Math.min(1000000,self.best_round)},{onConflict:'player_id'});if(error)throw error;
+ }
+ const {data,error}=await client.from('cob_type_scores').select('player_id,nickname,earned_xp,best_round').order('earned_xp',{ascending:false}).order('best_round',{ascending:false}).order('player_id',{ascending:true}).limit(100);
+ if(error)throw error;
+ boardRows=Array.isArray(data)?data:[];boardState.joined=true;saveBoard();boardStatus('Live online',true);renderBoard();
+ if(!quiet)boardMessage('Synced! Your friends can see this score.');
+ return true;
+ }catch(error){
+ boardStatus('Connection unavailable');renderBoard();
+ if(!quiet||$('leaderDialog').open){const detail=String(error?.message||'Could not connect.').slice(0,180);boardMessage('Unable to sync: '+detail+' Check your project, anonymous sign-ins, and setup SQL.',true);}
+ return false;
+ }finally{boardBusy=false;$('leaderJoin').disabled=false;$('leaderRefresh').disabled=!boardOnline;if(boardPendingSubmit){boardPendingSubmit=false;setTimeout(()=>syncLeaderboard({quiet:true,submit:true}),0);}}
+}
+function queueBoardSync(){
+ if(!boardState.joined||!boardState.nickname||!currentBoardConfig())return;
+ boardTask=boardTask.catch(()=>{}).then(()=>syncLeaderboard({quiet:true,submit:true}));
+}
+function initLeaderboard(){
+ boardState.nickname=safeNickname(boardState.nickname);
+ const invite=readInvite();
+ if(invite){prepareConnection(invite);try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+ const cfg=currentBoardConfig();
+ if(cfg){$('leaderProject').value=cfg.url;$('leaderApiKey').value=cfg.key;boardStatus('Ready to connect');}
+ $('leaderName').value=boardState.nickname||'';
+ renderBoard();
+ $('showLeaderboard').onclick=()=>{
+ if(running)return;
+ $('leaderDialog').showModal();
+ if(boardState.joined&&boardState.nickname&&currentBoardConfig())syncLeaderboard({quiet:true});
+ clearInterval(boardRefreshTimer);boardRefreshTimer=setInterval(()=>{if($('leaderDialog').open&&boardState.joined)syncLeaderboard({quiet:true,submit:false});},12000);
+ };
+ $('closeLeaderboard').onclick=()=>$('leaderDialog').close();
+ $('leaderDialog').addEventListener('close',()=>{clearInterval(boardRefreshTimer);boardRefreshTimer=null;});
+ $('leaderConnect').onsubmit=e=>{e.preventDefault();const candidate=configFrom($('leaderProject').value,$('leaderApiKey').value);if(!candidate){boardMessage('Use an HTTPS Supabase project URL and a public publishable or legacy anon key. Do not use a secret key.',true);return;}prepareConnection(candidate);boardMessage('Connection saved. Enter your nickname and tap Join & sync.');$('leaderName').focus();};
+ $('leaderProfile').onsubmit=async e=>{e.preventDefault();const nickname=safeNickname($('leaderName').value);if(!nickname){boardMessage('Choose a nickname first.',true);return;}boardState.nickname=nickname;saveBoard();renderBoard();if(!currentBoardConfig()){$('leaderSetup').open=true;boardMessage('The host has to connect a database first. Open an invite link from your host or follow the setup instructions.',true);return;}await syncLeaderboard();};
+ $('leaderRefresh').onclick=()=>syncLeaderboard();
+ $('leaderInvite').onclick=async()=>{const url=inviteLink();if(!url)return;const field=$('leaderInviteURL');field.value=url;field.hidden=false;try{await navigator.clipboard.writeText(url);boardMessage('Invite link copied! Send it to your friends.');}catch(e){field.focus();field.select();boardMessage('Copy the invite link above and send it to your friends.');}};
+ // A returning, previously joined player syncs after the startup screen; an invited new player joins explicitly.
+ if(boardState.joined&&boardState.nickname&&cfg)setTimeout(()=>queueBoardSync(),12100);
+ if(invite)setTimeout(()=>{if(!running){$('showLeaderboard').click();boardMessage('You received a board invitation. Choose a nickname and tap Join & sync.');}},12200);
+}
+
+if(canSpeak){getVoices();speechSynthesis.onvoiceschanged=getVoices;}updateVoice();initializeRanks();initKeyboard();initDuration();initMode();chooseLevel(0);persist();initLeaderboard();
+</script>
+</body>
+</html>
